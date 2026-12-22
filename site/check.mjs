@@ -54,6 +54,8 @@ const tests = {
     await p.waitForTimeout(2500)
     const fps = await p.evaluate(() => new Promise((r) => { let n = 0; const t = performance.now(); const f = () => { n++; const d = performance.now() - t; d > 2000 ? r(Math.round(n / d * 1000)) : requestAnimationFrame(f) }; f() }))
     console.log(`     кадров в секунду на главной: ${fps}`)
+    const long = await p.evaluate(() => document.documentElement.scrollHeight / innerHeight)
+    ok('windows: страница короткая', long < 9, `${long.toFixed(1)} экрана`)
     // Прокрутка настоящим колёсиком проходит весь рассказ
     await p.mouse.move(600, 400)
     for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, 700); await p.waitForTimeout(250) }
@@ -69,6 +71,8 @@ const tests = {
     await p.waitForTimeout(2200)
     await p.focus('.split input'); await p.keyboard.press('End')
     ok('windows: шторка сравнения двигается', await p.evaluate(() => document.querySelector('.split').style.getPropertyValue('--x')) === '96%')
+    ok('windows: шаги запуска свёрнуты', !(await p.isVisible('#sw')))
+    await p.click('#first summary')
     await p.click('#tm')
     ok('windows: шаги для Mac открываются', await p.isVisible('#sm') && !(await p.isVisible('#sw')))
     await p.click('.top .btn')
@@ -125,6 +129,7 @@ const tests = {
     await r.context().close()
     const v = await open('политика', 'privacy', { w: 390 })
     ok('политика: текст на месте', (await text(v, 'main')).includes('Limited Use'))
+    ok('политика: сказано про удаление и метку на год', /Delete account/.test(await text(v, 'main')) && /erased after one year/.test(await text(v, 'main')))
     await v.done()
   }
 }

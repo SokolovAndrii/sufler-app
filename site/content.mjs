@@ -7,7 +7,7 @@ const en = {
   langName: 'English',
   title: 'Sufler: free AI prompter for interviews and business calls',
   desc: 'Sufler listens to your Zoom, Google Meet or Teams call and shows a short, ready answer below your webcam, based on your own materials. Free for Windows and Mac.',
-  nav: { how: 'How it works', app: 'The app', get: 'Download free', privacy: 'Privacy', support: 'Support', lang: 'Language', skip: 'Skip to download' },
+  nav: { how: 'How it works', app: 'Advantages', get: 'Download free', privacy: 'Privacy', support: 'Support', lang: 'Language', skip: 'Skip to download' },
   hero: {
     h: 'The answer, right under your camera',
     p: 'Sufler is a desktop app that listens to your video call, understands the question and shows a short answer where you are already looking. You say it in your own words.',
@@ -16,10 +16,8 @@ const en = {
     note: 'Early version {winVer}. Windows 10/11 and macOS 13+.'
   },
   beats: [
-    { h: 'They ask a question', p: 'Sufler hears the other person through your computer sound: Zoom, Google Meet, Teams or any other call. Speech turns into text right on your computer.' },
-    { h: 'It looks in your materials', p: 'Your résumé, price list, contract, slides or photos of notes. You add them to a chat before the call, and answers rely on them first.' },
-    { h: 'You read the answer', p: 'One or two sentences appear just below the webcam a couple of seconds later. Your eyes stay on the other person.' },
-    { h: 'Your hands stay on the desk', p: 'Turn Sufler on before the call and forget about it. It decides by itself when a question was asked and when it was just small talk.' }
+    { h: 'They ask, it checks your materials', p: 'Sufler hears the question in Zoom, Google Meet, Teams or any other call and looks in what you added before it: a résumé, a price list, a contract, slides, photos of notes.' },
+    { h: 'You read the answer', p: 'One or two sentences appear just below the webcam a couple of seconds later. Your eyes stay on the other person.' }
   ],
   cap: { idle: 'Sufler is ready', listening: 'Listening', thinking: 'Finding the answer', end: 'End' },
   call: { host: 'Interviewer', client: 'Client', supplier: 'Supplier', you: 'You', tools: ['Mute', 'Video', 'People', 'Chat', 'Share'], leave: 'Leave' },
@@ -40,30 +38,27 @@ const en = {
         a: 'We launch on 14 April. The design is approved, the catalogue goes live by the end of February, and March is for payments and testing.' }
     ]
   },
+  adv: {
+    h: 'Why it helps on a call',
+    facts: [
+      ['Completely free', 'No bank card, no trial period, no ads. Every feature is open.'],
+      ['Your hands stay on the desk', 'Turn it on before the call. It tells a question from small talk by itself, no keys to press.'],
+      ['Whole books fit', 'PDF, Word, Excel, PowerPoint, text and photos, even handwriting and diagrams.'],
+      ['It speaks your language', 'It understands 25 European languages and usually answers in the language of the other person.'],
+      ['The sound never leaves your computer', 'Chats, files and transcripts are stored with you too. To get an answer, the text of the conversation and this chat’s materials go to Google Gemini or Anthropic Claude, with your own key.'],
+      ['Every call is written down', 'The transcript, with every prompt, stays in the chat, so you can come back to it later.']
+    ],
+    link: 'Read the privacy policy'
+  },
   share: {
     h: 'You see the capsule. They don’t.',
-    p: 'When you share your screen, the capsule and the Sufler window stay out of the picture, recordings and screenshots. You can turn this off in Settings.',
-    you: 'Your screen', they: 'What they see', drag: 'Drag to compare', slide: 'Sales by quarter',
-    note: 'A phone or a camera pointed at your screen will still see it.'
+    p: 'The capsule and the Sufler window stay out of screen sharing, recordings and screenshots. A phone or a camera pointed at your screen will still see them.',
+    you: 'Your screen', they: 'What they see', drag: 'Drag to compare', slide: 'Sales by quarter'
   },
   app: {
     h: 'One chat for each conversation',
     p: 'Describe who you are talking to and drop in your files. Next time, just open the chat and turn Sufler on.',
-    alt: 'The Sufler window: a chat for a backend interview with four PDF files added',
-    facts: [
-      ['Whole books fit', 'PDF, Word, Excel, PowerPoint, text and photos. The AI also reads handwriting and diagrams in photos.'],
-      ['You choose how it talks', 'Casual full sentences, or business style: only a number, a term or a formula.'],
-      ['It speaks your language', 'The app comes in 10 languages. By default it answers in the language of the other person.'],
-      ['Every call is written down', 'The transcript, with every prompt, stays in the chat on your computer.']
-    ]
-  },
-  data: {
-    h: 'What stays with you, and what doesn’t',
-    here: 'Stays on your computer', out: 'Goes to the AI you connect',
-    hereList: ['The sound of your calls', 'Your chats and files', 'Call transcripts', 'Your AI key, encrypted'],
-    outList: ['The text of the conversation', 'The materials of this chat'],
-    note: 'The text goes straight from your computer to Google Gemini or Anthropic Claude, with your own key.',
-    link: 'Read the privacy policy'
+    alt: 'The Sufler window: a chat for a backend interview with four PDF files added', zoom: 'Open the picture full size'
   },
   get: {
     h: 'Download Sufler', free: 'Free', price: '$0',
@@ -82,7 +77,8 @@ const en = {
       ['An AI key', 'You need your own key from Google Gemini or Anthropic Claude. Gemini has a free limit, which may not last through a long call.']
     ],
     signin: ['A Google sign-in', 'One click on first start. We only get your name, email and picture.'],
-    stepsH: 'First start',
+    warn: 'The app is not digitally signed yet, so Windows and macOS will show a warning. How to pass it is in “First start”.',
+    stepsH: 'First start and the security warning',
     winSteps: [
       ['Open Sufler-Setup.exe', 'It installs by itself and puts a shortcut on the desktop.'],
       ['Windows shows a warning', 'It says “Windows protected your PC” because the app is not digitally signed yet. Click More info, then Run anyway. On some Windows 11 computers Smart App Control may block it completely.'],
@@ -98,6 +94,7 @@ const en = {
   },
   faq: {
     h: 'Before you install',
+    del: ['How do I delete my account?', 'In the app: Profile → Data → Delete account. Your name and email are erased from our server right away, while chats and files stay on your computer. For a year we keep a mark without your name or email, so that free offers and blocks don’t start over.'],
     items: [
       ['How much does it cost?', 'The app is free. You pay only the AI provider for what you use, or nothing while you stay within the free Gemini limit.'],
       ['Is the free Gemini limit safe for confidential data?', 'No. On the free tier Google may use what you send to improve its products. For confidential calls, or if you are in the EU, the UK or Switzerland, use a paid tier. Gemini API is for people aged 18 and over.'],
@@ -114,7 +111,7 @@ const uk = {
   langName: 'Українська',
   title: 'Sufler: безкоштовний AI-суфлер для співбесід і ділових дзвінків',
   desc: 'Sufler слухає ваш дзвінок у Zoom, Google Meet або Teams і показує коротку готову відповідь під вебкамерою, з опорою на ваші матеріали. Безкоштовно для Windows і Mac.',
-  nav: { how: 'Як це працює', app: 'Програма', get: 'Завантажити безкоштовно', privacy: 'Приватність', support: 'Підтримка', lang: 'Мова', skip: 'До завантаження' },
+  nav: { how: 'Як це працює', app: 'Переваги', get: 'Завантажити безкоштовно', privacy: 'Приватність', support: 'Підтримка', lang: 'Мова', skip: 'До завантаження' },
   hero: {
     h: 'Відповідь просто під камерою',
     p: 'Sufler — програма для комп’ютера, яка слухає ваш відеодзвінок, розуміє запитання і показує коротку відповідь там, куди ви й так дивитеся. Ви кажете її своїми словами.',
@@ -123,10 +120,8 @@ const uk = {
     note: 'Рання версія {winVer}. Windows 10/11 і macOS 13+.'
   },
   beats: [
-    { h: 'Вас запитують', p: 'Sufler чує співрозмовника через звук комп’ютера: Zoom, Google Meet, Teams чи будь-який інший дзвінок. Мова стає текстом просто на вашому комп’ютері.' },
-    { h: 'Він шукає у ваших матеріалах', p: 'Резюме, прайс, договір, презентація чи фото нотаток. Ви додаєте їх у чат до дзвінка, і відповіді спираються насамперед на них.' },
-    { h: 'Ви читаєте відповідь', p: 'За кілька секунд одне-два речення з’являються просто під вебкамерою. Погляд лишається на співрозмовнику.' },
-    { h: 'Руки лежать на столі', p: 'Увімкніть суфлера перед дзвінком і забудьте про нього. Він сам розуміє, де запитання, а де просто балачка.' }
+    { h: 'Вас запитують, він шукає у ваших матеріалах', p: 'Sufler чує запитання в Zoom, Google Meet, Teams чи будь-якому іншому дзвінку і шукає в тому, що ви додали заздалегідь: резюме, прайс, договір, презентація, фото нотаток.' },
+    { h: 'Ви читаєте відповідь', p: 'За кілька секунд одне-два речення з’являються просто під вебкамерою. Погляд лишається на співрозмовнику.' }
   ],
   cap: { idle: 'Суфлер готовий', listening: 'Слухаю співрозмовника', thinking: 'Добираю відповідь', end: 'Завершити' },
   call: { host: 'Інтерв’юер', client: 'Клієнтка', supplier: 'Покупець', you: 'Ви', tools: ['Звук', 'Відео', 'Учасники', 'Чат', 'Екран'], leave: 'Вийти' },
@@ -147,30 +142,27 @@ const uk = {
         a: 'Запускаємося 14 квітня. Дизайн погоджено, каталог буде готовий до кінця лютого, а березень лишаємо на оплату й тестування.' }
     ]
   },
+  adv: {
+    h: 'Чим він допомагає на дзвінку',
+    facts: [
+      ['Повністю безкоштовно', 'Без банківської картки, пробного періоду й реклами. Усі функції відкриті.'],
+      ['Руки лежать на столі', 'Увімкніть його перед дзвінком. Він сам відрізняє запитання від балачки, натискати нічого не треба.'],
+      ['Вміщуються цілі книжки', 'PDF, Word, Excel, PowerPoint, текст і фото, навіть рукопис і схеми.'],
+      ['Говорить вашою мовою', 'Розуміє 25 європейських мов і відповідає зазвичай мовою співрозмовника.'],
+      ['Звук не покидає комп’ютер', 'Чати, файли й тексти розмов теж зберігаються у вас. Щоб отримати відповідь, текст розмови і матеріали цього чату йдуть до Google Gemini або Anthropic Claude, з вашим ключем.'],
+      ['Кожен дзвінок записано', 'Текст розмови разом із підказками лишається в чаті, до нього можна повернутися.']
+    ],
+    link: 'Політика приватності (англійською)'
+  },
   share: {
     h: 'Ви бачите капсулу. Вони — ні.',
-    p: 'Коли ви показуєте екран, капсула і вікно Sufler не потрапляють ні в показ, ні в запис, ні на знімки екрана. У налаштуваннях це можна вимкнути.',
-    you: 'Ваш екран', they: 'Що бачать вони', drag: 'Потягніть, щоб порівняти', slide: 'Продажі за кварталами',
-    note: 'Телефон або камера, спрямовані на ваш екран, капсулу побачать.'
+    p: 'Капсула і вікно Sufler не потрапляють ні в показ екрана, ні в запис, ні на знімки. Телефон або камера, спрямовані на ваш екран, їх побачать.',
+    you: 'Ваш екран', they: 'Що бачать вони', drag: 'Потягніть, щоб порівняти', slide: 'Продажі за кварталами'
   },
   app: {
     h: 'Окремий чат для кожної розмови',
     p: 'Опишіть, з ким говорите, і перетягніть файли. Наступного разу просто відкрийте чат і ввімкніть суфлера.',
-    alt: 'Вікно Sufler: чат для співбесіди бекенд-розробника з чотирма PDF-файлами',
-    facts: [
-      ['Вміщуються цілі книжки', 'PDF, Word, Excel, PowerPoint, текст і фото. На фото нейромережа читає і рукопис, і схеми.'],
-      ['Ви обираєте, як він говорить', 'Повними розмовними реченнями або по-діловому: лише число, термін чи формула.'],
-      ['Говорить вашою мовою', 'Програма має 10 мов. Відповідає зазвичай тією мовою, якою говорить співрозмовник.'],
-      ['Кожен дзвінок записано', 'Текст розмови разом із підказками лишається в чаті на вашому комп’ютері.']
-    ]
-  },
-  data: {
-    h: 'Що лишається у вас, а що ні',
-    here: 'Лишається на комп’ютері', out: 'Іде до вашої нейромережі',
-    hereList: ['Звук ваших дзвінків', 'Чати й файли', 'Тексти розмов', 'Ключ нейромережі, зашифрований'],
-    outList: ['Текст розмови', 'Матеріали цього чату'],
-    note: 'Текст іде напряму з вашого комп’ютера до Google Gemini або Anthropic Claude, з вашим власним ключем.',
-    link: 'Політика приватності (англійською)'
+    alt: 'Вікно Sufler: чат для співбесіди бекенд-розробника з чотирма PDF-файлами', zoom: 'Відкрити зображення повністю'
   },
   get: {
     h: 'Завантажити Sufler', free: 'Безкоштовно', price: '0 ₴',
@@ -189,7 +181,8 @@ const uk = {
       ['Ключ нейромережі', 'Потрібен ваш власний ключ Google Gemini або Anthropic Claude. У Gemini є безкоштовний ліміт, але на довгий дзвінок його може не вистачити.']
     ],
     signin: ['Вхід через Google', 'Один натиск під час першого запуску. Ми отримуємо лише ім’я, пошту й фото профілю.'],
-    stepsH: 'Перший запуск',
+    warn: 'Програма ще не має цифрового підпису, тому Windows і macOS покажуть попередження. Як його пройти, написано в «Першому запуску».',
+    stepsH: 'Перший запуск і попередження системи',
     winSteps: [
       ['Відкрийте Sufler-Setup.exe', 'Програма встановиться сама і створить ярлик на робочому столі.'],
       ['Windows покаже попередження', '«Система Windows захистила ваш ПК»: програма ще не має цифрового підпису. Натисніть «Докладніше», потім «Усе одно запустити». На деяких комп’ютерах з Windows 11 функція Smart App Control може заблокувати запуск повністю.'],
@@ -205,6 +198,7 @@ const uk = {
   },
   faq: {
     h: 'Перш ніж встановити',
+    del: ['Як видалити акаунт?', 'У програмі: «Профіль → Дані → Видалити акаунт». Ім’я та пошта одразу стираються з нашого сервера, а чати й файли лишаються на вашому комп’ютері. На рік зберігається мітка без імені та пошти, щоб безкоштовне й блокування не починалися заново.'],
     items: [
       ['Скільки це коштує?', 'Програма безкоштовна. Ви платите лише нейромережі за використане або нічого, якщо вистачає безкоштовного ліміту Gemini.'],
       ['Чи безпечний безкоштовний Gemini для секретних даних?', 'Ні. На безкоштовному тарифі Google може використовувати надіслане для покращення своїх продуктів. Для конфіденційних розмов, а також у ЄС, Великій Британії та Швейцарії потрібен платний тариф. Gemini API доступний з 18 років.'],
@@ -221,7 +215,7 @@ const ru = {
   langName: 'Русский',
   title: 'Sufler: бесплатный AI-суфлёр для собеседований и деловых звонков',
   desc: 'Sufler слушает ваш звонок в Zoom, Google Meet или Teams и показывает короткий готовый ответ под веб-камерой, с опорой на ваши материалы. Бесплатно для Windows и Mac.',
-  nav: { how: 'Как это работает', app: 'Программа', get: 'Скачать бесплатно', privacy: 'Приватность', support: 'Поддержка', lang: 'Язык', skip: 'К скачиванию' },
+  nav: { how: 'Как это работает', app: 'Преимущества', get: 'Скачать бесплатно', privacy: 'Приватность', support: 'Поддержка', lang: 'Язык', skip: 'К скачиванию' },
   hero: {
     h: 'Ответ прямо под камерой',
     p: 'Sufler — программа для компьютера, которая слушает ваш видеозвонок, понимает вопрос и показывает короткий ответ там, куда вы и так смотрите. Вы говорите его своими словами.',
@@ -230,10 +224,8 @@ const ru = {
     note: 'Ранняя версия {winVer}. Windows 10/11 и macOS 13+.'
   },
   beats: [
-    { h: 'Вам задают вопрос', p: 'Sufler слышит собеседника через звук компьютера: Zoom, Google Meet, Teams или любой другой звонок. Речь превращается в текст прямо на вашем компьютере.' },
-    { h: 'Он ищет в ваших материалах', p: 'Резюме, прайс, договор, презентация или фото заметок. Вы добавляете их в чат до звонка, и ответы опираются прежде всего на них.' },
-    { h: 'Вы читаете ответ', p: 'Через пару секунд одно-два предложения появляются прямо под веб-камерой. Взгляд остаётся на собеседнике.' },
-    { h: 'Руки лежат на столе', p: 'Включите суфлёра перед звонком и забудьте о нём. Он сам понимает, где вопрос, а где просто болтовня.' }
+    { h: 'Вас спрашивают, он ищет в ваших материалах', p: 'Sufler слышит вопрос в Zoom, Google Meet, Teams или любом другом звонке и ищет в том, что вы добавили заранее: резюме, прайс, договор, презентация, фото заметок.' },
+    { h: 'Вы читаете ответ', p: 'Через пару секунд одно-два предложения появляются прямо под веб-камерой. Взгляд остаётся на собеседнике.' }
   ],
   cap: { idle: 'Суфлёр готов', listening: 'Слушаю собеседника', thinking: 'Подбираю ответ', end: 'Закончить' },
   call: { host: 'Интервьюер', client: 'Клиент', supplier: 'Покупатель', you: 'Вы', tools: ['Звук', 'Видео', 'Участники', 'Чат', 'Экран'], leave: 'Выйти' },
@@ -254,30 +246,27 @@ const ru = {
         a: 'Запускаемся 14 апреля. Дизайн утверждён, каталог будет готов до конца февраля, а март оставляем на оплату и тестирование.' }
     ]
   },
+  adv: {
+    h: 'Чем он помогает на звонке',
+    facts: [
+      ['Полностью бесплатно', 'Без банковской карты, пробного периода и рекламы. Все функции открыты.'],
+      ['Руки лежат на столе', 'Включите его перед звонком. Он сам отличает вопрос от болтовни, нажимать ничего не нужно.'],
+      ['Помещаются целые книги', 'PDF, Word, Excel, PowerPoint, текст и фото, даже рукопись и схемы.'],
+      ['Говорит на вашем языке', 'Понимает 25 европейских языков и отвечает обычно на языке собеседника.'],
+      ['Звук не покидает компьютер', 'Чаты, файлы и тексты разговоров тоже хранятся у вас. Чтобы получить ответ, текст разговора и материалы этого чата уходят в Google Gemini или Anthropic Claude, с вашим ключом.'],
+      ['Каждый звонок записан', 'Текст разговора вместе с подсказками остаётся в чате, к нему можно вернуться.']
+    ],
+    link: 'Политика приватности (на английском)'
+  },
   share: {
     h: 'Вы видите капсулу. Они — нет.',
-    p: 'Когда вы показываете экран, капсула и окно Sufler не попадают ни в показ, ни в запись, ни на снимки экрана. В настройках это можно выключить.',
-    you: 'Ваш экран', they: 'Что видят они', drag: 'Потяните, чтобы сравнить', slide: 'Продажи по кварталам',
-    note: 'Телефон или камера, направленные на ваш экран, капсулу увидят.'
+    p: 'Капсула и окно Sufler не попадают ни в показ экрана, ни в запись, ни на снимки. Телефон или камера, направленные на ваш экран, их увидят.',
+    you: 'Ваш экран', they: 'Что видят они', drag: 'Потяните, чтобы сравнить', slide: 'Продажи по кварталам'
   },
   app: {
     h: 'Отдельный чат для каждого разговора',
     p: 'Опишите, с кем говорите, и перетащите файлы. В следующий раз просто откройте чат и включите суфлёра.',
-    alt: 'Окно Sufler: чат для собеседования бэкенд-разработчика с четырьмя PDF-файлами',
-    facts: [
-      ['Помещаются целые книги', 'PDF, Word, Excel, PowerPoint, текст и фото. На фото нейросеть читает и рукопись, и схемы.'],
-      ['Вы выбираете, как он говорит', 'Полными разговорными фразами или по-деловому: только число, термин или формула.'],
-      ['Говорит на вашем языке', 'В программе 10 языков. Отвечает обычно на том языке, на котором говорит собеседник.'],
-      ['Каждый звонок записан', 'Текст разговора вместе с подсказками остаётся в чате на вашем компьютере.']
-    ]
-  },
-  data: {
-    h: 'Что остаётся у вас, а что нет',
-    here: 'Остаётся на компьютере', out: 'Уходит вашей нейросети',
-    hereList: ['Звук ваших звонков', 'Чаты и файлы', 'Тексты разговоров', 'Ключ нейросети, зашифрованный'],
-    outList: ['Текст разговора', 'Материалы этого чата'],
-    note: 'Текст идёт напрямую с вашего компьютера в Google Gemini или Anthropic Claude, с вашим собственным ключом.',
-    link: 'Политика приватности (на английском)'
+    alt: 'Окно Sufler: чат для собеседования бэкенд-разработчика с четырьмя PDF-файлами', zoom: 'Открыть картинку целиком'
   },
   get: {
     h: 'Скачать Sufler', free: 'Бесплатно', price: '$0',
@@ -296,7 +285,8 @@ const ru = {
       ['Ключ нейросети', 'Нужен ваш собственный ключ Google Gemini или Anthropic Claude. У Gemini есть бесплатный лимит, но на долгий звонок его может не хватить.']
     ],
     signin: ['Вход через Google', 'Одно нажатие при первом запуске. Мы получаем только имя, почту и фото профиля.'],
-    stepsH: 'Первый запуск',
+    warn: 'У программы ещё нет цифровой подписи, поэтому Windows и macOS покажут предупреждение. Как его пройти, написано в «Первом запуске».',
+    stepsH: 'Первый запуск и предупреждение системы',
     winSteps: [
       ['Откройте Sufler-Setup.exe', 'Программа установится сама и создаст ярлык на рабочем столе.'],
       ['Windows покажет предупреждение', '«Система Windows защитила ваш компьютер»: у программы ещё нет цифровой подписи. Нажмите «Подробнее», затем «Выполнить в любом случае». На некоторых компьютерах с Windows 11 функция Smart App Control может заблокировать запуск полностью.'],
@@ -312,6 +302,7 @@ const ru = {
   },
   faq: {
     h: 'Прежде чем установить',
+    del: ['Как удалить аккаунт?', 'В программе: «Профиль → Данные → Удалить аккаунт». Имя и почта сразу стираются с нашего сервера, а чаты и файлы остаются на вашем компьютере. На год сохраняется метка без имени и почты, чтобы бесплатное и блокировки не начинались заново.'],
     items: [
       ['Сколько это стоит?', 'Программа бесплатная. Вы платите только нейросети за использованное или ничего, если хватает бесплатного лимита Gemini.'],
       ['Безопасен ли бесплатный Gemini для секретных данных?', 'Нет. На бесплатном тарифе Google может использовать присланное для улучшения своих продуктов. Для конфиденциальных разговоров, а также в ЕС, Великобритании и Швейцарии нужен платный тариф. Gemini API доступен с 18 лет.'],

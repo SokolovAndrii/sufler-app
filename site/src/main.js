@@ -33,6 +33,9 @@ function markOs() {
   }
   if (os === 'win') $('.file[data-os=win]')?.classList.add('mine')
   if (os === 'mac') tab($('#tm'))
+  // Кто скачивает, тому сразу нужны шаги запуска; с телефона важнее, что это за файл
+  for (const a of $$('.file, [data-get]')) a.addEventListener('click', () => { if (!mobile) $('#first').open = true })
+  if (mobile) $('#what').open = true
 }
 
 function tab(b) {
@@ -127,6 +130,8 @@ function demo() {
 
 /* ───── сцена ───── */
 
+const mix = (a, b, k) => a + (b - a) * k
+
 async function stage() {
   const box = $('.stage')
   const cv = $('canvas', box)
@@ -144,6 +149,8 @@ async function stage() {
   if (location.hash === '#shot') window.__stage = s
   gsap.registerPlugin(ScrollTrigger)
   const beats = $$('.beat')
+  // Кадр сцены для каждого текста: кадр 1 (вопрос голосом) проходит по пути ко второму
+  const at = beats.map((b) => +(b.dataset.at ?? 0))
   ScrollTrigger.create({
     trigger: '.story', start: 'top top', end: 'bottom bottom',
     onUpdate: () => {
@@ -151,7 +158,7 @@ async function stage() {
       const mid = innerHeight / 2
       const c = beats.map((b) => { const r = b.getBoundingClientRect(); return r.top + r.height / 2 })
       let p = 0
-      for (let i = 0; i < c.length - 1; i++) if (c[i] <= mid) p = i + Math.min(1, (mid - c[i]) / (c[i + 1] - c[i]))
+      for (let i = 0; i < c.length - 1; i++) if (c[i] <= mid) p = mix(at[i], at[i + 1], Math.min(1, (mid - c[i]) / (c[i + 1] - c[i])))
       s.seek(p)
     }
   })

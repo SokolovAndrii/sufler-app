@@ -66,6 +66,8 @@ function page(lang) {
     file ? `<a class="file" data-os="${key}" href="${file.url}"><span class="tag">${t.get.forYou}</span>${ic}<b>${name}</b><span>${req}</span><small>${t.get.free} · ${esc(t.get.size.replace('{n}', file.mb))} · ${esc(t.get.ver.replace('{v}', file.version).replace('{date}', date(file.date)))}</small><i>${I.down}</i></a>` : ''
   // Вход через Google появился в 0.1.3: пока выложена 0.1.2, о нём молчим.
   const what = [...t.get.what, ...(atLeast(files.win.version, '0.1.3') ? [t.get.signin] : [])]
+  // Удаление аккаунта из программы есть с 0.1.4
+  const faq = [...t.faq.items, ...(atLeast(files.win.version, '0.1.4') ? [t.faq.del] : [])]
   const steps = (list) => list.map(([h, p]) => `<li><h4>${f(h)}</h4><p>${f(p)}</p></li>`).join('')
   const data = { cap: t.cap, call: t.call, docs: t.docs, items: t.demo.items, copied: t.get.copied, hero: { win: t.hero.win, mac: t.hero.mac, phone: t.hero.phone } }
   const isl = (n) => `<div class="isl" data-mode="answer"><div class="isl-in"><p class="isl-q">${esc(t.demo.items[n].q)}</p><p class="isl-a">${esc(t.demo.items[n].a)}</p></div></div>`
@@ -92,7 +94,7 @@ function page(lang) {
     <p class="free"><b>${f(t.hero.free)}</b> ${f(t.hero.free2)}</p>
     <small>${f(t.hero.note)}</small>
   </div></div>
-  ${t.beats.map((b, i) => `<div class="beat b${i + 1}"${i === 0 ? ' id="how"' : ''}><div><h2>${f(b.h)}</h2><p>${f(b.p)}</p></div></div>`).join('\n  ')}
+  ${t.beats.map((b, i) => `<div class="beat b${i + 2}" data-at="${i + 2}"${i === 0 ? ' id="how"' : ''}><div><h2>${f(b.h)}</h2><p>${f(b.p)}</p></div></div>`).join('\n  ')}
 </section>
 
 <section class="demo band" id="demo">
@@ -109,56 +111,48 @@ function page(lang) {
   </div>
 </section>
 
-<section class="share band">
-  <div class="lead"><h2>${f(t.share.h)}</h2><p>${f(t.share.p)}</p></div>
-  <div class="split" style="--x:56%">
-    ${['they', 'you'].map((who) => `<div class="desk ${who}" aria-hidden="true"><div class="slide"><b>${t.share.slide}</b><div class="bars"><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:71%"></i><i style="--h:92%"></i></div></div>${who === 'you' ? isl(1) : ''}<span class="who">${t.share[who]}</span></div>`).join('')}
-    <div class="grip" aria-hidden="true"><i></i></div>
-    <input type="range" min="4" max="96" value="56" aria-label="${t.share.drag}">
+<section class="adv band" id="app">
+  <h2>${f(t.adv.h)}</h2>
+  <div class="shows">
+    <div class="share">
+      <div class="split" style="--x:56%">
+        ${['they', 'you'].map((who) => `<div class="desk ${who}" aria-hidden="true"><div class="slide"><b>${t.share.slide}</b><div class="bars"><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:71%"></i><i style="--h:92%"></i></div></div>${who === 'you' ? isl(1) : ''}<span class="who">${t.share[who]}</span></div>`).join('')}
+        <div class="grip" aria-hidden="true"><i></i></div>
+        <input type="range" min="4" max="96" value="56" aria-label="${t.share.drag}">
+      </div>
+      <h3>${f(t.share.h)}</h3><p>${f(t.share.p)}</p>
+    </div>
+    <div>
+      <a class="window" href="${root}img/app-${lang}.webp" title="${t.app.zoom}"><img src="${root}img/app-${lang}.webp" width="1680" height="1005" loading="lazy" alt="${esc(t.app.alt)}"></a>
+      <h3>${f(t.app.h)}</h3><p>${f(t.app.p)}</p>
+    </div>
   </div>
-  <p class="aside">${f(t.share.note)}</p>
-</section>
-
-<section class="app band" id="app">
-  <div class="lead"><h2>${f(t.app.h)}</h2><p>${f(t.app.p)}</p></div>
-  <div class="window"><img src="${root}img/app-${lang}.webp" width="1680" height="1005" loading="lazy" alt="${esc(t.app.alt)}"></div>
-  <dl>${t.app.facts.map(([h, p]) => `<div><dt>${f(h)}</dt><dd>${f(p)}</dd></div>`).join('')}</dl>
-</section>
-
-<section class="data band">
-  <h2>${f(t.data.h)}</h2>
-  <div class="zones">
-    <div class="here"><h3>${t.data.here}</h3><ul>${t.data.hereList.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <div class="wire" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="out"><h3>${t.data.out}</h3><ul>${t.data.outList.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-  </div>
-  <p>${f(t.data.note)} <a href="${root}privacy">${t.data.link}</a></p>
+  <dl>${t.adv.facts.map(([h, p], i) => `<div><dt>${f(h)}</dt><dd>${f(p)}${i === 4 ? ` <a href="${root}privacy">${t.adv.link}</a>` : ''}</dd></div>`).join('')}</dl>
 </section>
 
 <section class="get band" id="download">
-  <h2>${f(t.get.h)}</h2>
-  <div class="price"><p><b>${t.get.price}</b><span>${t.get.free}</span></p><ul>${t.get.freeList.map((x) => `<li>${I.tick}${esc(x)}</li>`).join('')}</ul></div>
-  <p class="ai">${f(t.get.ai)}</p>
+  <div class="price"><h2>${f(t.get.h)}</h2><p><b>${t.get.price}</b><span>${t.get.free}</span></p><ul>${t.get.freeList.map((x) => `<li>${I.tick}${esc(x)}</li>`).join('')}</ul></div>
   <p class="phone-note"><span>${f(t.get.phone)}</span><button class="btn ink" type="button" data-share>${t.get.send}</button></p>
   <div class="files">
     ${one(files.win, 'win', t.get.win, t.get.winReq, I.win)}
     ${one(files.arm, 'arm', t.get.arm, t.get.macReq, I.mac)}
     ${one(files.x64, 'x64', t.get.x64, t.get.macReq, I.mac)}
   </div>
-  ${macs.length ? `<p class="aside">${f(t.get.chip)} ${f(t.get.macNote)}</p>` : ''}
+  <p class="aside">${f(t.get.warn)} ${f(t.get.ai)}</p>
+  ${macs.length ? `<p class="aside mac-note"><b>${f(t.get.macNote)} ${f(t.get.chip)}</b></p>` : ''}
   <div class="get-grid">
-    <div><h3>${f(t.get.whatH)}</h3><dl class="what">${what.map(([h, p]) => `<div><dt>${f(h)}</dt><dd>${f(p)}</dd></div>`).join('')}</dl></div>
-    <div class="first"><h3>${f(t.get.stepsH)}</h3>
+    <details id="what"><summary>${f(t.get.whatH)}</summary><dl class="what">${what.map(([h, p]) => `<div><dt>${f(h)}</dt><dd>${f(p)}</dd></div>`).join('')}</dl></details>
+    <details id="first"><summary>${f(t.get.stepsH)}</summary><div class="first">
       <div class="tabs" role="tablist" aria-label="${f(t.get.stepsH)}"><button role="tab" id="tw" aria-controls="sw" aria-selected="true">Windows</button><button role="tab" id="tm" aria-controls="sm" aria-selected="false" tabindex="-1">Mac</button></div>
       <ol id="sw" role="tabpanel" aria-labelledby="tw">${steps(t.get.winSteps)}</ol>
       <ol id="sm" role="tabpanel" aria-labelledby="tm" class="off">${steps(t.get.macSteps)}</ol>
-    </div>
+    </div></details>
   </div>
 </section>
 
 <section class="faq band">
   <h2>${f(t.faq.h)}</h2>
-  <div>${t.faq.items.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${f(q)}</summary><p>${f(a)}</p></details>`).join('')}</div>
+  <div>${faq.map(([q, a]) => `<details><summary>${f(q)}</summary><p>${f(a)}</p></details>`).join('')}</div>
 </section>
 </main>
 <footer class="foot band">
