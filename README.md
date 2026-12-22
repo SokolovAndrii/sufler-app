@@ -14,7 +14,7 @@ Windows 10 або 11 (64-bit), 143 МБ. Безкоштовно. Це рання
 
 ### Завантажити для Mac: [Apple Silicon (M1 і новіші)](https://github.com/SokolovAndrii/sufler-app/releases/latest/download/Sufler-mac-arm64.dmg) · [Intel](https://github.com/SokolovAndrii/sufler-app/releases/latest/download/Sufler-mac-x64.dmg)
 
-macOS 14.2 або новіша, близько 165 МБ. Який у вас процесор, видно в меню  → **Про цей Mac**: «Apple M…» означає Apple Silicon. Версія для Mac зовсім нова: її зібрано й запущено на хмарному Mac, але на справжньому дзвінку її ще не перевіряли.
+macOS 13 або новіша, близько 165 МБ. На macOS 13–14.1 звук дзвінка ще не перевіряли: якщо Sufler його не почує, він скаже про це. Тоді спробуйте оновити macOS до 14.2 або новішої. Який у вас процесор, видно в меню  → **Про цей Mac**: «Apple M…» означає Apple Silicon. Версія для Mac зовсім нова: її зібрано й запущено на хмарному Mac, але на справжньому дзвінку її ще не перевіряли.
 
 ### Як почати
 
@@ -27,8 +27,8 @@ macOS 14.2 або новіша, близько 165 МБ. Який у вас пр
 ### Як почати на Mac
 
 1. Відкрийте `.dmg` і перетягніть Sufler у **Програми**.
-2. Під час першого запуску macOS скаже, що не може перевірити програму: у неї ще немає підпису Apple. Натисніть **Готово**, відкрийте **Системні параметри → Приватність і безпека**, прокрутіть униз і натисніть **Усе одно відкрити**. На macOS 14 досить клацнути програму правою кнопкою і вибрати **Відкрити**.
-3. Коли ви вперше ввімкнете суфлера, macOS попросить доступ до мікрофона і до запису звуку системи. Дозвольте обидва, інакше Sufler не почує дзвінка.
+2. Під час першого запуску macOS скаже, що не може перевірити програму: у неї ще немає підпису Apple. Натисніть **Готово**, відкрийте **Системні параметри → Приватність і безпека**, прокрутіть униз і натисніть **Усе одно відкрити**. На macOS 13 і 14 досить клацнути програму правою кнопкою і вибрати **Відкрити**.
+3. Коли ви вперше ввімкнете суфлера, macOS попросить доступ до мікрофона і до запису звуку системи (на старших версіях macOS це називається записом екрана). Дозвольте обидва, інакше Sufler не почує дзвінка.
 4. Далі все як на Windows, з кроку 3.
 
 ### Що варто знати
@@ -50,7 +50,7 @@ Windows 10 or 11 (64-bit), 143 MB. Free. This is an early version, so expect som
 
 ### Download for Mac: [Apple Silicon (M1 and later)](https://github.com/SokolovAndrii/sufler-app/releases/latest/download/Sufler-mac-arm64.dmg) · [Intel](https://github.com/SokolovAndrii/sufler-app/releases/latest/download/Sufler-mac-x64.dmg)
 
-macOS 14.2 or later, about 165 MB. To see your chip, open  → **About This Mac**: "Apple M…" means Apple Silicon. The Mac version is brand new: it has been built and launched on a cloud Mac, but not yet tested on a real call.
+macOS 13 or later, about 165 MB. On macOS 13–14.1 call audio hasn't been tested yet: if Sufler can't hear the call, it will tell you. In that case, try updating macOS to 14.2 or later. To see your chip, open  → **About This Mac**: "Apple M…" means Apple Silicon. The Mac version is brand new: it has been built and launched on a cloud Mac, but not yet tested on a real call.
 
 ### Getting started
 
@@ -63,8 +63,8 @@ macOS 14.2 or later, about 165 MB. To see your chip, open  → **About This Mac*
 ### Getting started on Mac
 
 1. Open the `.dmg` and drag Sufler to **Applications**.
-2. The first time you open it, macOS says it can't verify the app, because it isn't signed by Apple yet. Click **Done**, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. On macOS 14, right-click the app and choose **Open** instead.
-3. The first time you turn Sufler on, macOS asks for access to the microphone and to system audio recording. Allow both, or Sufler won't hear the call.
+2. The first time you open it, macOS says it can't verify the app, because it isn't signed by Apple yet. Click **Done**, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. On macOS 13 and 14, right-click the app and choose **Open** instead.
+3. The first time you turn Sufler on, macOS asks for access to the microphone and to system audio recording (on older macOS versions it's called screen recording). Allow both, or Sufler won't hear the call.
 4. The rest is the same as on Windows, from step 3.
 
 ### Good to know
