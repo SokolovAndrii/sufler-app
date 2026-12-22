@@ -41,13 +41,12 @@ const en = {
   adv: {
     h: 'Why it helps on a call',
     facts: [
-      ['Completely free', 'No bank card, no trial period, no ads. Every feature is open.'],
       ['Your hands stay on the desk', 'Turn it on before the call. It tells a question from small talk by itself, no keys to press.'],
       ['Works with or without materials', 'Add PDF, Word, Excel, PowerPoint or photos, even whole books, and it relies on them. No materials? It answers from the AI’s general knowledge, and with Claude it can also search the web.'],
       ['It speaks your language', 'It understands 25 European languages and usually answers in the language of the other person.'],
-      ['The sound never leaves your computer', 'Chats, files and transcripts are stored with you too. To get an answer, the text of the conversation and this chat’s materials go to Google Gemini or Anthropic Claude, with your own key.'],
-      ['Every call is written down', 'The transcript, with every prompt, stays in the chat, so you can come back to it later.']
+      ['The sound never leaves your computer', 'Chats, files and transcripts are stored with you too. To get an answer, the text of the conversation and this chat’s materials go to Google Gemini or Anthropic Claude, with your own key.']
     ],
+    chat: ['Did you find the link okay?', 'What discount for 500 units?', 'Let me grab a coffee'],
     link: 'Read the privacy policy'
   },
   share: {
@@ -57,7 +56,7 @@ const en = {
   },
   app: {
     h: 'One chat for each conversation',
-    p: 'Describe who you are talking to and drop in your files. Next time, just open the chat and turn Sufler on.',
+    p: 'Describe who you are talking to and drop in your files. Next time, just open the chat and turn Sufler on. The transcript of every call stays there too.',
     alt: 'The Sufler window: a chat for a backend interview with four PDF files added', zoom: 'Open the picture full size'
   },
   get: {
@@ -145,13 +144,12 @@ const uk = {
   adv: {
     h: 'Чим він допомагає на дзвінку',
     facts: [
-      ['Повністю безкоштовно', 'Без банківської картки, пробного періоду й реклами. Усі функції відкриті.'],
       ['Руки лежать на столі', 'Увімкніть його перед дзвінком. Він сам відрізняє запитання від балачки, натискати нічого не треба.'],
       ['Відповідає і без матеріалів', 'Додайте PDF, Word, Excel, PowerPoint чи фото, навіть цілі книжки, і він спиратиметься на них. Немає матеріалів — відповість із загальних знань нейромережі, а з Claude може ще й пошукати в інтернеті.'],
       ['Говорить вашою мовою', 'Розуміє 25 європейських мов і відповідає зазвичай мовою співрозмовника.'],
-      ['Звук не покидає комп’ютер', 'Чати, файли й тексти розмов теж зберігаються у вас. Щоб отримати відповідь, текст розмови і матеріали цього чату йдуть до Google Gemini або Anthropic Claude, з вашим ключем.'],
-      ['Кожен дзвінок записано', 'Текст розмови разом із підказками лишається в чаті, до нього можна повернутися.']
+      ['Звук не покидає комп’ютер', 'Чати, файли й тексти розмов теж зберігаються у вас. Щоб отримати відповідь, текст розмови і матеріали цього чату йдуть до Google Gemini або Anthropic Claude, з вашим ключем.']
     ],
+    chat: ['Легко знайшли посилання?', 'Яка знижка від 500 штук?', 'Я собі кави наллю'],
     link: 'Політика приватності (англійською)'
   },
   share: {
@@ -161,7 +159,7 @@ const uk = {
   },
   app: {
     h: 'Окремий чат для кожної розмови',
-    p: 'Опишіть, з ким говорите, і перетягніть файли. Наступного разу просто відкрийте чат і ввімкніть суфлера.',
+    p: 'Опишіть, з ким говорите, і перетягніть файли. Наступного разу просто відкрийте чат і ввімкніть суфлера. Текст кожного дзвінка теж лишається тут.',
     alt: 'Вікно Sufler: чат для співбесіди бекенд-розробника з чотирма PDF-файлами', zoom: 'Відкрити зображення повністю'
   },
   get: {
@@ -249,13 +247,12 @@ const ru = {
   adv: {
     h: 'Чем он помогает на звонке',
     facts: [
-      ['Полностью бесплатно', 'Без банковской карты, пробного периода и рекламы. Все функции открыты.'],
       ['Руки лежат на столе', 'Включите его перед звонком. Он сам отличает вопрос от болтовни, нажимать ничего не нужно.'],
       ['Отвечает и без материалов', 'Добавьте PDF, Word, Excel, PowerPoint или фото, даже целые книги, и он будет опираться на них. Нет материалов — ответит из общих знаний нейросети, а с Claude может ещё и поискать в интернете.'],
       ['Говорит на вашем языке', 'Понимает 25 европейских языков и отвечает обычно на языке собеседника.'],
-      ['Звук не покидает компьютер', 'Чаты, файлы и тексты разговоров тоже хранятся у вас. Чтобы получить ответ, текст разговора и материалы этого чата уходят в Google Gemini или Anthropic Claude, с вашим ключом.'],
-      ['Каждый звонок записан', 'Текст разговора вместе с подсказками остаётся в чате, к нему можно вернуться.']
+      ['Звук не покидает компьютер', 'Чаты, файлы и тексты разговоров тоже хранятся у вас. Чтобы получить ответ, текст разговора и материалы этого чата уходят в Google Gemini или Anthropic Claude, с вашим ключом.']
     ],
+    chat: ['Легко нашли ссылку?', 'Какая скидка от 500 штук?', 'Я себе кофе налью'],
     link: 'Политика приватности (на английском)'
   },
   share: {
@@ -265,7 +262,7 @@ const ru = {
   },
   app: {
     h: 'Отдельный чат для каждого разговора',
-    p: 'Опишите, с кем говорите, и перетащите файлы. В следующий раз просто откройте чат и включите суфлёра.',
+    p: 'Опишите, с кем говорите, и перетащите файлы. В следующий раз просто откройте чат и включите суфлёра. Текст каждого звонка тоже остаётся здесь.',
     alt: 'Окно Sufler: чат для собеседования бэкенд-разработчика с четырьмя PDF-файлами', zoom: 'Открыть картинку целиком'
   },
   get: {

@@ -72,18 +72,10 @@ function page(lang) {
   const faq = [...t.faq.items, ...(atLeast(files.win.version, '0.1.4') ? [t.faq.del] : [])]
   const steps = (list) => list.map(([h, p]) => `<li><h4>${f(h)}</h4><p>${f(p)}</p></li>`).join('')
   const data = { cap: t.cap, call: t.call, docs: t.docs, items: t.demo.items, copied: t.get.copied, hero: { win: t.hero.win, mac: t.hero.mac, phone: t.hero.phone } }
-  // Картинки к преимуществам: по порядку t.adv.facts
-  const hi = ['Hello', 'Вітаю', 'Hola', 'Bonjour', 'Cześć', 'Hallo', 'Ciao', 'Olá', 'Ahoj', 'Hej']
-  const belt = (l) => `<div class="belt"><p>${[...l, ...l].map((w) => `<span>${w}</span>`).join('')}</p></div>`
-  const wave = `<span class="wave">${'<b></b>'.repeat(7)}</span>`
-  const pics = [
-    `<b class="zero">${t.get.price}</b>`,
-    '<div class="talk"><p class="chat"><i></i><i></i></p><p class="ask">?</p><p class="chat short"><i></i></p></div>',
-    `<div class="fan">${['PDF', 'DOCX', 'XLSX', 'PPTX', 'JPG'].map((x, n) => `<span style="--n:${n - 2}"><em>${x}</em><i></i><i></i><i></i></span>`).join('')}</div><div class="drop"><u></u><u></u><u></u></div>`,
-    belt(hi.slice(0, 5)) + belt(hi.slice(5)),
-    `<div class="mine">${wave}<span>${I.chat}</span><span>${I.file}</span><span>${I.lock}</span></div><div class="line"><i></i><i></i></div><div class="ai">AI</div>`,
-    '<div class="log"><p><time>13:06</time><i></i></p><p class="me"><i></i></p><p><time>13:07</time><i></i></p><p class="me"><i></i></p></div>'
-  ]
+  const hi = ['Hello', 'Вітаю', 'Hola', 'Bonjour', 'Cześć', 'Hallo', 'Ciao', 'Olá', 'Ahoj', 'Hej', 'Salut', 'Szia', 'Hoi', 'Tere', 'Bok']
+  const belt = (l) => `<div class="belt"><p>${[...l, ...l, ...l, ...l].map((w) => `<span>${w}</span>`).join('')}</p></div>`
+  /** Плитка преимущества: n — строка в t.adv.facts, pic — картинка к ней */
+  const tile = (n, cls, pic, more = '') => `<article class="tile ${cls}"><div class="pic" aria-hidden="true">${pic}</div><div class="say"><h3>${f(t.adv.facts[n][0])}</h3><p>${f(t.adv.facts[n][1])}${more}</p></div></article>`
   const isl = (n) => `<div class="isl" data-mode="answer"><div class="isl-in"><p class="isl-q">${esc(t.demo.items[n].q)}</p><p class="isl-a">${esc(t.demo.items[n].a)}</p></div></div>`
 
   return `${head(lang, { title: t.title, desc: t.desc, path: lang === 'en' ? '' : lang + '/', root })}
@@ -127,21 +119,24 @@ function page(lang) {
 
 <section class="adv band" id="app">
   <h2>${f(t.adv.h)}</h2>
-  <div class="shows">
-    <div class="share">
+  <div class="tiles">
+    <article class="tile big share">
       <div class="split" style="--x:56%">
         ${['they', 'you'].map((who) => `<div class="desk ${who}" aria-hidden="true"><div class="slide"><b>${t.share.slide}</b><div class="bars"><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:71%"></i><i style="--h:92%"></i></div></div>${who === 'you' ? isl(1) : ''}<span class="who">${t.share[who]}</span></div>`).join('')}
         <div class="grip" aria-hidden="true"><i></i></div>
         <input type="range" min="4" max="96" value="56" aria-label="${t.share.drag}">
       </div>
-      <h3>${f(t.share.h)}</h3><p>${f(t.share.p)}</p>
-    </div>
-    <div>
+      <div class="say"><h3>${f(t.share.h)}</h3><p>${f(t.share.p)}</p></div>
+    </article>
+    ${tile(0, 'hands', `<div class="talk"><p>${esc(t.adv.chat[0])}</p><p class="ask">${esc(t.adv.chat[1])}</p><p>${esc(t.adv.chat[2])}</p></div>`)}
+    ${tile(2, 'tongue', belt(hi.slice(0, 5)) + belt(hi.slice(5, 10)) + belt(hi.slice(10)))}
+    <article class="tile big">
       <a class="window" href="${root}img/app-${lang}.webp" title="${t.app.zoom}"><img src="${root}img/app-${lang}.webp" width="1680" height="1005" loading="lazy" alt="${esc(t.app.alt)}"></a>
-      <h3>${f(t.app.h)}</h3><p>${f(t.app.p)}</p>
-    </div>
+      <div class="say"><h3>${f(t.app.h)}</h3><p>${f(t.app.p)}</p></div>
+    </article>
+    ${tile(1, 'half files-in', `<div class="fan">${['PDF', 'DOCX', 'XLSX', 'PPTX', 'JPG'].map((x, n) => `<span style="--n:${n - 2}"><em>${x}</em><i></i><i></i><i></i></span>`).join('')}</div><div class="drop"><u></u><u></u><u></u></div>`)}
+    ${tile(3, 'half', `<div class="mine"><span class="wave">${'<b></b>'.repeat(7)}</span><span>${I.chat}</span><span>${I.file}</span><span>${I.lock}</span></div><div class="line"><i></i><i></i></div><div class="ai">AI</div>`, ` <a href="${root}privacy">${t.adv.link}</a>`)}
   </div>
-  <ul class="tiles">${t.adv.facts.map(([h, p], i) => `<li class="tile t${i}"><div class="pic" aria-hidden="true">${pics[i]}</div><div class="say"><h3>${f(h)}</h3><p>${f(p)}${i === 4 ? ` <a href="${root}privacy">${t.adv.link}</a>` : ''}</p></div></li>`).join('')}</ul>
 </section>
 
 <section class="get band" id="download">

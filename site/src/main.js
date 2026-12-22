@@ -178,7 +178,7 @@ async function motion() {
     gsap.ticker.lagSmoothing(0)
   }
   // Окно программы поднимается из наклона, как крышка
-  gsap.fromTo('.window img', { rotateX: 34, scale: 0.9 }, { rotateX: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.window', start: 'top 95%', end: 'top 25%', scrub: 0.6 } })
+  gsap.fromTo('.window img', { rotateX: 22, scale: 0.94 }, { rotateX: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.window', start: 'top 95%', end: 'top 25%', scrub: 0.6 } })
   gsap.fromTo('.share .split', { '--x': '96%' }, { '--x': '56%', duration: 1.5, ease: 'power3.inOut', scrollTrigger: { trigger: '.split', start: 'top 65%' } })
   gsap.from('.tile', { y: 70, scale: 0.94, stagger: 0.07, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.tiles', start: 'top 92%' } })
   gsap.from('.files .file', { y: 60, stagger: 0.09, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.files', start: 'top 92%' } })
