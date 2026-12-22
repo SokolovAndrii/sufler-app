@@ -6,7 +6,8 @@ import { spawn } from 'node:child_process'
 import { chromium } from 'playwright-core'
 
 const PORT = 4399
-const U = `http://localhost:${PORT}/sufler-app/`
+// SITE=https://… проверяет опубликованный сайт вместо собранного
+const U = process.env.SITE ?? `http://localhost:${PORT}/sufler-app/`
 const server = spawn(process.execPath, ['serve.mjs'], { cwd: import.meta.dirname, env: { ...process.env, PORT } })
 await new Promise((r) => server.stdout.once('data', r))
 const b = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }), args: ['--ignore-gpu-blocklist', '--enable-gpu', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])] })
