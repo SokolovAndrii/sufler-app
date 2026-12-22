@@ -16,7 +16,7 @@ const en = {
     note: 'Early version {winVer}. Windows 10/11 and macOS 13+.'
   },
   beats: [
-    { h: 'They ask, it checks your materials', p: 'Sufler hears the question in Zoom, Google Meet, Teams or any other call and looks in what you added before it: a résumé, a price list, a contract, slides, photos of notes.' },
+    { h: 'They ask, it checks your materials', p: 'Sufler hears the question in Zoom, Google Meet, Teams or any other call and looks in what you added before it: a résumé, a price list, a contract, slides, photos of notes. Nothing added? It answers from what the AI already knows.' },
     { h: 'You read the answer', p: 'One or two sentences appear just below the webcam a couple of seconds later. Your eyes stay on the other person.' }
   ],
   cap: { idle: 'Sufler is ready', listening: 'Listening', thinking: 'Finding the answer', end: 'End' },
@@ -43,7 +43,7 @@ const en = {
     facts: [
       ['Completely free', 'No bank card, no trial period, no ads. Every feature is open.'],
       ['Your hands stay on the desk', 'Turn it on before the call. It tells a question from small talk by itself, no keys to press.'],
-      ['Whole books fit', 'PDF, Word, Excel, PowerPoint, text and photos, even handwriting and diagrams.'],
+      ['Works with or without materials', 'Add PDF, Word, Excel, PowerPoint or photos, even whole books, and it relies on them. No materials? It answers from the AI’s general knowledge, and with Claude it can also search the web.'],
       ['It speaks your language', 'It understands 25 European languages and usually answers in the language of the other person.'],
       ['The sound never leaves your computer', 'Chats, files and transcripts are stored with you too. To get an answer, the text of the conversation and this chat’s materials go to Google Gemini or Anthropic Claude, with your own key.'],
       ['Every call is written down', 'The transcript, with every prompt, stays in the chat, so you can come back to it later.']
@@ -120,7 +120,7 @@ const uk = {
     note: 'Рання версія {winVer}. Windows 10/11 і macOS 13+.'
   },
   beats: [
-    { h: 'Вас запитують, він шукає у ваших матеріалах', p: 'Sufler чує запитання в Zoom, Google Meet, Teams чи будь-якому іншому дзвінку і шукає в тому, що ви додали заздалегідь: резюме, прайс, договір, презентація, фото нотаток.' },
+    { h: 'Вас запитують, він шукає у ваших матеріалах', p: 'Sufler чує запитання в Zoom, Google Meet, Teams чи будь-якому іншому дзвінку і шукає в тому, що ви додали заздалегідь: резюме, прайс, договір, презентація, фото нотаток. Нічого не додали? Відповість із загальних знань нейромережі.' },
     { h: 'Ви читаєте відповідь', p: 'За кілька секунд одне-два речення з’являються просто під вебкамерою. Погляд лишається на співрозмовнику.' }
   ],
   cap: { idle: 'Суфлер готовий', listening: 'Слухаю співрозмовника', thinking: 'Добираю відповідь', end: 'Завершити' },
@@ -147,7 +147,7 @@ const uk = {
     facts: [
       ['Повністю безкоштовно', 'Без банківської картки, пробного періоду й реклами. Усі функції відкриті.'],
       ['Руки лежать на столі', 'Увімкніть його перед дзвінком. Він сам відрізняє запитання від балачки, натискати нічого не треба.'],
-      ['Вміщуються цілі книжки', 'PDF, Word, Excel, PowerPoint, текст і фото, навіть рукопис і схеми.'],
+      ['Відповідає і без матеріалів', 'Додайте PDF, Word, Excel, PowerPoint чи фото, навіть цілі книжки, і він спиратиметься на них. Немає матеріалів — відповість із загальних знань нейромережі, а з Claude може ще й пошукати в інтернеті.'],
       ['Говорить вашою мовою', 'Розуміє 25 європейських мов і відповідає зазвичай мовою співрозмовника.'],
       ['Звук не покидає комп’ютер', 'Чати, файли й тексти розмов теж зберігаються у вас. Щоб отримати відповідь, текст розмови і матеріали цього чату йдуть до Google Gemini або Anthropic Claude, з вашим ключем.'],
       ['Кожен дзвінок записано', 'Текст розмови разом із підказками лишається в чаті, до нього можна повернутися.']
@@ -224,7 +224,7 @@ const ru = {
     note: 'Ранняя версия {winVer}. Windows 10/11 и macOS 13+.'
   },
   beats: [
-    { h: 'Вас спрашивают, он ищет в ваших материалах', p: 'Sufler слышит вопрос в Zoom, Google Meet, Teams или любом другом звонке и ищет в том, что вы добавили заранее: резюме, прайс, договор, презентация, фото заметок.' },
+    { h: 'Вас спрашивают, он ищет в ваших материалах', p: 'Sufler слышит вопрос в Zoom, Google Meet, Teams или любом другом звонке и ищет в том, что вы добавили заранее: резюме, прайс, договор, презентация, фото заметок. Ничего не добавили? Ответит из общих знаний нейросети.' },
     { h: 'Вы читаете ответ', p: 'Через пару секунд одно-два предложения появляются прямо под веб-камерой. Взгляд остаётся на собеседнике.' }
   ],
   cap: { idle: 'Суфлёр готов', listening: 'Слушаю собеседника', thinking: 'Подбираю ответ', end: 'Закончить' },
@@ -251,7 +251,7 @@ const ru = {
     facts: [
       ['Полностью бесплатно', 'Без банковской карты, пробного периода и рекламы. Все функции открыты.'],
       ['Руки лежат на столе', 'Включите его перед звонком. Он сам отличает вопрос от болтовни, нажимать ничего не нужно.'],
-      ['Помещаются целые книги', 'PDF, Word, Excel, PowerPoint, текст и фото, даже рукопись и схемы.'],
+      ['Отвечает и без материалов', 'Добавьте PDF, Word, Excel, PowerPoint или фото, даже целые книги, и он будет опираться на них. Нет материалов — ответит из общих знаний нейросети, а с Claude может ещё и поискать в интернете.'],
       ['Говорит на вашем языке', 'Понимает 25 европейских языков и отвечает обычно на языке собеседника.'],
       ['Звук не покидает компьютер', 'Чаты, файлы и тексты разговоров тоже хранятся у вас. Чтобы получить ответ, текст разговора и материалы этого чата уходят в Google Gemini или Anthropic Claude, с вашим ключом.'],
       ['Каждый звонок записан', 'Текст разговора вместе с подсказками остаётся в чате, к нему можно вернуться.']
