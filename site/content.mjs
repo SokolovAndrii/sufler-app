@@ -1,0 +1,318 @@
+// Все тексты сайта. Ключи во всех языках одинаковые: render.mjs это проверяет.
+// {winSize}, {winVer} и подобное подставляется из выпусков GitHub при сборке.
+
+export const LANGS = ['en', 'uk', 'ru']
+
+const en = {
+  langName: 'English',
+  title: 'Sufler: AI prompter for interviews and business calls',
+  desc: 'Sufler listens to your Zoom, Google Meet or Teams call and shows a short, ready answer below your webcam, based on your own materials. Free for Windows and Mac.',
+  nav: { how: 'How it works', app: 'The app', get: 'Download', privacy: 'Privacy', support: 'Support', lang: 'Language', skip: 'Skip to download' },
+  hero: {
+    h: 'The answer, right under your camera',
+    p: 'Sufler is a desktop app that listens to your video call, understands the question and shows a short answer where you are already looking. You say it in your own words.',
+    win: 'Download for Windows', mac: 'Download for Mac', phone: 'See what you download', see: 'See how it works',
+    note: 'Free early version {winVer}. Windows 10/11 and macOS 13+.'
+  },
+  beats: [
+    { h: 'They ask a question', p: 'Sufler hears the other person through your computer sound: Zoom, Google Meet, Teams or any other call. Speech turns into text right on your computer.' },
+    { h: 'It looks in your materials', p: 'Your résumé, price list, contract, slides or photos of notes. You add them to a chat before the call, and answers rely on them first.' },
+    { h: 'You read the answer', p: 'One or two sentences appear just below the webcam a couple of seconds later. Your eyes stay on the other person.' },
+    { h: 'Your hands stay on the desk', p: 'Turn Sufler on before the call and forget about it. It decides by itself when a question was asked and when it was just small talk.' }
+  ],
+  cap: { idle: 'Sufler is ready', listening: 'Listening', thinking: 'Finding the answer', end: 'End' },
+  call: { host: 'Interviewer', client: 'Client', supplier: 'Supplier', you: 'You', tools: ['Mute', 'Video', 'People', 'Chat', 'Share'], leave: 'Leave' },
+  docs: ['Resume', 'Job description', 'Price list', 'Slides', 'Notes'],
+  demo: {
+    h: 'Choose a call and watch it answer',
+    p: 'These are sample conversations. The capsule looks and behaves like the real one.',
+    replay: 'Play again', from: 'Answers from',
+    items: [
+      { t: 'Job interview', d: 'Precise answers to technical and personal questions', who: 'host', files: ['Resume.pdf', 'PostgreSQL notes.docx'],
+        q: 'How does an index speed up a query in PostgreSQL?',
+        a: 'A B-tree index keeps keys sorted, so the row is found in logarithmic time without scanning the whole table. The cost is slower writes and extra disk space.' },
+      { t: 'Negotiation', d: 'Prices and terms from your own documents', who: 'supplier', files: ['Price list 2027.xlsx', 'Contract.pdf'],
+        q: 'What discount can we expect if we order 500 units?',
+        a: 'From 500 units the price drops by 12%, and delivery is on us. We can fix it until the end of March if the contract is signed this month.' },
+      { t: 'Client call', d: 'Dates and decisions without “I’ll get back to you”', who: 'client', files: ['Project plan.pptx', 'Meeting notes.pdf'],
+        q: 'When will the new website be ready to launch?',
+        a: 'We launch on 14 April. The design is approved, the catalogue goes live by the end of February, and March is for payments and testing.' }
+    ]
+  },
+  share: {
+    h: 'You see the capsule. They don’t.',
+    p: 'When you share your screen, the capsule and the Sufler window stay out of the picture, recordings and screenshots. You can turn this off in Settings.',
+    you: 'Your screen', they: 'What they see', drag: 'Drag to compare', slide: 'Sales by quarter',
+    note: 'A phone or a camera pointed at your screen will still see it.'
+  },
+  app: {
+    h: 'One chat for each conversation',
+    p: 'Describe who you are talking to and drop in your files. Next time, just open the chat and turn Sufler on.',
+    alt: 'The Sufler window: a chat for a backend interview with four PDF files added',
+    facts: [
+      ['Whole books fit', 'PDF, Word, Excel, PowerPoint, text and photos. The AI also reads handwriting and diagrams in photos.'],
+      ['You choose how it talks', 'Casual full sentences, or business style: only a number, a term or a formula.'],
+      ['It speaks your language', 'The app comes in 10 languages. By default it answers in the language of the other person.'],
+      ['Every call is written down', 'The transcript, with every prompt, stays in the chat on your computer.']
+    ]
+  },
+  data: {
+    h: 'What stays with you, and what doesn’t',
+    here: 'Stays on your computer', out: 'Goes to the AI you connect',
+    hereList: ['The sound of your calls', 'Your chats and files', 'Call transcripts', 'Your AI key, encrypted'],
+    outList: ['The text of the conversation', 'The materials of this chat'],
+    note: 'The text goes straight from your computer to Google Gemini or Anthropic Claude, with your own key.',
+    link: 'Read the privacy policy'
+  },
+  get: {
+    h: 'Download Sufler', free: 'Free',
+    win: 'Windows', arm: 'Mac with Apple chip', x64: 'Mac with Intel', forYou: 'For this computer',
+    winReq: 'Windows 10 or 11, 64-bit', macReq: 'macOS 13 or later',
+    macNote: 'The Mac version is brand new and has not been tested on a real call yet. macOS 14.2 or later is the safer choice.',
+    chip: 'Not sure which Mac? Open the Apple menu, then About This Mac.',
+    phone: 'Sufler runs on a computer. Open this page there, or send yourself the link.', send: 'Send me the link', copied: 'Link copied',
+    ver: 'version {v}, {date}', size: '{n} MB',
+    whatH: 'What you are downloading',
+    what: [
+      ['The app', '{winSize} MB for Windows, about {macSize} MB for Mac. It installs like any other program.'],
+      ['Speech recognition', 'Another 672 MB, once. The app offers it on first start, then it works offline.'],
+      ['An AI key', 'You need your own key from Google Gemini or Anthropic Claude. Gemini has a free limit, which may not last through a long call.']
+    ],
+    signin: ['A Google sign-in', 'One click on first start. We only get your name, email and picture.'],
+    stepsH: 'First start',
+    winSteps: [
+      ['Open Sufler-Setup.exe', 'It installs by itself and puts a shortcut on the desktop.'],
+      ['Windows shows a warning', 'It says “Windows protected your PC” because the app is not digitally signed yet. Click More info, then Run anyway. On some Windows 11 computers Smart App Control may block it completely.'],
+      ['Add your AI key', 'Get one from {gemini} and paste it into Settings → AI.'],
+      ['Create a chat and turn it on', 'Add your materials, press Turn on Sufler and join the call.']
+    ],
+    macSteps: [
+      ['Drag Sufler to Applications', 'Open the .dmg file you downloaded.'],
+      ['Allow it to open', 'The app is not signed by Apple yet. Click Done, open System Settings → Privacy & Security, scroll down and click Open Anyway. On macOS 13 and 14, right-click the app and choose Open.'],
+      ['Allow the sound', 'macOS asks for the microphone and system audio. Sufler needs both to hear the call.'],
+      ['Add your AI key', 'Get one from {gemini} and paste it into Settings → AI. Then create a chat and turn Sufler on.']
+    ]
+  },
+  faq: {
+    h: 'Before you install',
+    items: [
+      ['How much does it cost?', 'The app is free. You pay only the AI provider for what you use, or nothing while you stay within the free Gemini limit.'],
+      ['Is the free Gemini limit safe for confidential data?', 'No. On the free tier Google may use what you send to improve its products. For confidential calls, or if you are in the EU, the UK or Switzerland, use a paid tier. Gemini API is for people aged 18 and over.'],
+      ['Which languages does it understand?', '25 European languages, including English, Ukrainian, Russian, German, French, Spanish and Polish.'],
+      ['Does it work without internet?', 'Speech recognition does. Answers need a connection, because the AI runs at Google or Anthropic.'],
+      ['How do I update it?', 'On Windows it updates by itself, never during a call. On Mac it tells you about a new version, and you download it here.'],
+      ['Am I allowed to use it?', 'Sufler turns the conversation into text. Tell the other person if the law requires it, and don’t use it where outside help isn’t allowed.']
+    ]
+  },
+  foot: { by: 'Made by Andrii Sokolov', speech: 'Speech recognition: NVIDIA Parakeet TDT 0.6b v3, CC BY 4.0', ask: 'Something not working?', issue: 'Report a problem', mail: 'Write an email', source: 'All versions' }
+}
+
+const uk = {
+  langName: 'Українська',
+  title: 'Sufler: AI-суфлер для співбесід і ділових дзвінків',
+  desc: 'Sufler слухає ваш дзвінок у Zoom, Google Meet або Teams і показує коротку готову відповідь під вебкамерою, з опорою на ваші матеріали. Безкоштовно для Windows і Mac.',
+  nav: { how: 'Як це працює', app: 'Програма', get: 'Завантажити', privacy: 'Приватність', support: 'Підтримка', lang: 'Мова', skip: 'До завантаження' },
+  hero: {
+    h: 'Відповідь просто під камерою',
+    p: 'Sufler — програма для комп’ютера, яка слухає ваш відеодзвінок, розуміє запитання і показує коротку відповідь там, куди ви й так дивитеся. Ви кажете її своїми словами.',
+    win: 'Завантажити для Windows', mac: 'Завантажити для Mac', phone: 'Що саме я завантажую', see: 'Як це працює',
+    note: 'Безкоштовна рання версія {winVer}. Windows 10/11 і macOS 13+.'
+  },
+  beats: [
+    { h: 'Вас запитують', p: 'Sufler чує співрозмовника через звук комп’ютера: Zoom, Google Meet, Teams чи будь-який інший дзвінок. Мова стає текстом просто на вашому комп’ютері.' },
+    { h: 'Він шукає у ваших матеріалах', p: 'Резюме, прайс, договір, презентація чи фото нотаток. Ви додаєте їх у чат до дзвінка, і відповіді спираються насамперед на них.' },
+    { h: 'Ви читаєте відповідь', p: 'За кілька секунд одне-два речення з’являються просто під вебкамерою. Погляд лишається на співрозмовнику.' },
+    { h: 'Руки лежать на столі', p: 'Увімкніть суфлера перед дзвінком і забудьте про нього. Він сам розуміє, де запитання, а де просто балачка.' }
+  ],
+  cap: { idle: 'Суфлер готовий', listening: 'Слухаю співрозмовника', thinking: 'Добираю відповідь', end: 'Завершити' },
+  call: { host: 'Інтерв’юер', client: 'Клієнтка', supplier: 'Покупець', you: 'Ви', tools: ['Звук', 'Відео', 'Учасники', 'Чат', 'Екран'], leave: 'Вийти' },
+  docs: ['Резюме', 'Опис вакансії', 'Прайс', 'Презентація', 'Нотатки'],
+  demo: {
+    h: 'Оберіть дзвінок і подивіться, як він відповідає',
+    p: 'Це приклади розмов. Капсула виглядає і поводиться так само, як справжня.',
+    replay: 'Ще раз', from: 'Відповідає за',
+    items: [
+      { t: 'Співбесіда', d: 'Точні відповіді на технічні й особисті запитання', who: 'host', files: ['Резюме.pdf', 'Нотатки PostgreSQL.docx'],
+        q: 'Як індекс прискорює запит у PostgreSQL?',
+        a: 'B-tree індекс тримає ключі впорядкованими, тож рядок знаходиться за логарифмічний час без перегляду всієї таблиці. Ціна — повільніший запис і додаткове місце на диску.' },
+      { t: 'Переговори', d: 'Ціни й умови з ваших документів', who: 'supplier', files: ['Прайс 2027.xlsx', 'Договір.pdf'],
+        q: 'Яку знижку ви дасте на замовлення від 500 штук?',
+        a: 'Від 500 штук ціна нижча на 12%, а доставка за наш рахунок. Зафіксуємо її до кінця березня, якщо підпишемо договір цього місяця.' },
+      { t: 'Дзвінок із клієнтом', d: 'Строки й рішення без «я уточню»', who: 'client', files: ['План проєкту.pptx', 'Нотатки зустрічі.pdf'],
+        q: 'Коли новий сайт буде готовий до запуску?',
+        a: 'Запускаємося 14 квітня. Дизайн погоджено, каталог буде готовий до кінця лютого, а березень лишаємо на оплату й тестування.' }
+    ]
+  },
+  share: {
+    h: 'Ви бачите капсулу. Вони — ні.',
+    p: 'Коли ви показуєте екран, капсула і вікно Sufler не потрапляють ні в показ, ні в запис, ні на знімки екрана. У налаштуваннях це можна вимкнути.',
+    you: 'Ваш екран', they: 'Що бачать вони', drag: 'Потягніть, щоб порівняти', slide: 'Продажі за кварталами',
+    note: 'Телефон або камера, спрямовані на ваш екран, капсулу побачать.'
+  },
+  app: {
+    h: 'Окремий чат для кожної розмови',
+    p: 'Опишіть, з ким говорите, і перетягніть файли. Наступного разу просто відкрийте чат і ввімкніть суфлера.',
+    alt: 'Вікно Sufler: чат для співбесіди бекенд-розробника з чотирма PDF-файлами',
+    facts: [
+      ['Вміщуються цілі книжки', 'PDF, Word, Excel, PowerPoint, текст і фото. На фото нейромережа читає і рукопис, і схеми.'],
+      ['Ви обираєте, як він говорить', 'Повними розмовними реченнями або по-діловому: лише число, термін чи формула.'],
+      ['Говорить вашою мовою', 'Програма має 10 мов. Відповідає зазвичай тією мовою, якою говорить співрозмовник.'],
+      ['Кожен дзвінок записано', 'Текст розмови разом із підказками лишається в чаті на вашому комп’ютері.']
+    ]
+  },
+  data: {
+    h: 'Що лишається у вас, а що ні',
+    here: 'Лишається на комп’ютері', out: 'Іде до вашої нейромережі',
+    hereList: ['Звук ваших дзвінків', 'Чати й файли', 'Тексти розмов', 'Ключ нейромережі, зашифрований'],
+    outList: ['Текст розмови', 'Матеріали цього чату'],
+    note: 'Текст іде напряму з вашого комп’ютера до Google Gemini або Anthropic Claude, з вашим власним ключем.',
+    link: 'Політика приватності (англійською)'
+  },
+  get: {
+    h: 'Завантажити Sufler', free: 'Безкоштовно',
+    win: 'Windows', arm: 'Mac із чипом Apple', x64: 'Mac з Intel', forYou: 'Для цього комп’ютера',
+    winReq: 'Windows 10 або 11, 64-bit', macReq: 'macOS 13 або новіша',
+    macNote: 'Версія для Mac зовсім нова, на справжньому дзвінку її ще не перевіряли. Надійніше мати macOS 14.2 або новішу.',
+    chip: 'Не знаєте, який у вас Mac? Відкрийте меню Apple, потім «Про цей Mac».',
+    phone: 'Sufler працює на комп’ютері. Відкрийте цю сторінку там або надішліть собі посилання.', send: 'Надіслати посилання', copied: 'Посилання скопійовано',
+    ver: 'версія {v}, {date}', size: '{n} МБ',
+    whatH: 'Що саме ви завантажуєте',
+    what: [
+      ['Програма', '{winSize} МБ для Windows, близько {macSize} МБ для Mac. Встановлюється, як звичайна програма.'],
+      ['Розпізнавання мови', 'Ще 672 МБ, один раз. Програма запропонує його під час першого запуску, далі воно працює без інтернету.'],
+      ['Ключ нейромережі', 'Потрібен ваш власний ключ Google Gemini або Anthropic Claude. У Gemini є безкоштовний ліміт, але на довгий дзвінок його може не вистачити.']
+    ],
+    signin: ['Вхід через Google', 'Один натиск під час першого запуску. Ми отримуємо лише ім’я, пошту й фото профілю.'],
+    stepsH: 'Перший запуск',
+    winSteps: [
+      ['Відкрийте Sufler-Setup.exe', 'Програма встановиться сама і створить ярлик на робочому столі.'],
+      ['Windows покаже попередження', '«Система Windows захистила ваш ПК»: програма ще не має цифрового підпису. Натисніть «Докладніше», потім «Усе одно запустити». На деяких комп’ютерах з Windows 11 функція Smart App Control може заблокувати запуск повністю.'],
+      ['Додайте ключ нейромережі', 'Отримайте його в {gemini} і вставте в «Налаштування → Нейромережа».'],
+      ['Створіть чат і ввімкніть', 'Додайте матеріали, натисніть «Увімкнути суфлера» і заходьте в дзвінок.']
+    ],
+    macSteps: [
+      ['Перетягніть Sufler у «Програми»', 'Відкрийте завантажений файл .dmg.'],
+      ['Дозвольте запуск', 'Програма ще не має підпису Apple. Натисніть «Готово», відкрийте «Системні параметри → Приватність і безпека», прокрутіть униз і натисніть «Усе одно відкрити». На macOS 13 і 14 клацніть програму правою кнопкою і виберіть «Відкрити».'],
+      ['Дозвольте звук', 'macOS запитає про мікрофон і звук системи. Суфлеру потрібні обидва, щоб чути дзвінок.'],
+      ['Додайте ключ нейромережі', 'Отримайте його в {gemini} і вставте в «Налаштування → Нейромережа». Потім створіть чат і ввімкніть суфлера.']
+    ]
+  },
+  faq: {
+    h: 'Перш ніж встановити',
+    items: [
+      ['Скільки це коштує?', 'Програма безкоштовна. Ви платите лише нейромережі за використане або нічого, якщо вистачає безкоштовного ліміту Gemini.'],
+      ['Чи безпечний безкоштовний Gemini для секретних даних?', 'Ні. На безкоштовному тарифі Google може використовувати надіслане для покращення своїх продуктів. Для конфіденційних розмов, а також у ЄС, Великій Британії та Швейцарії потрібен платний тариф. Gemini API доступний з 18 років.'],
+      ['Які мови він розуміє?', '25 європейських мов, серед них українська, англійська, російська, німецька, французька, іспанська й польська.'],
+      ['Чи працює без інтернету?', 'Розпізнавання мови — так. Для відповідей потрібен інтернет, бо нейромережа працює в Google або Anthropic.'],
+      ['Як оновлювати?', 'На Windows програма оновлюється сама, але не під час дзвінка. На Mac вона повідомить про нову версію, а завантажити її можна тут.'],
+      ['Чи можна ним користуватися?', 'Sufler перетворює розмову на текст. Попередьте співрозмовника, якщо цього вимагає закон, і не користуйтеся програмою там, де стороння допомога заборонена.']
+    ]
+  },
+  foot: { by: 'Розробник — Андрій Соколов', speech: 'Розпізнавання мови: NVIDIA Parakeet TDT 0.6b v3, CC BY 4.0', ask: 'Щось не працює?', issue: 'Повідомити про проблему', mail: 'Написати листа', source: 'Усі версії' }
+}
+
+const ru = {
+  langName: 'Русский',
+  title: 'Sufler: AI-суфлёр для собеседований и деловых звонков',
+  desc: 'Sufler слушает ваш звонок в Zoom, Google Meet или Teams и показывает короткий готовый ответ под веб-камерой, с опорой на ваши материалы. Бесплатно для Windows и Mac.',
+  nav: { how: 'Как это работает', app: 'Программа', get: 'Скачать', privacy: 'Приватность', support: 'Поддержка', lang: 'Язык', skip: 'К скачиванию' },
+  hero: {
+    h: 'Ответ прямо под камерой',
+    p: 'Sufler — программа для компьютера, которая слушает ваш видеозвонок, понимает вопрос и показывает короткий ответ там, куда вы и так смотрите. Вы говорите его своими словами.',
+    win: 'Скачать для Windows', mac: 'Скачать для Mac', phone: 'Что именно я скачиваю', see: 'Как это работает',
+    note: 'Бесплатная ранняя версия {winVer}. Windows 10/11 и macOS 13+.'
+  },
+  beats: [
+    { h: 'Вам задают вопрос', p: 'Sufler слышит собеседника через звук компьютера: Zoom, Google Meet, Teams или любой другой звонок. Речь превращается в текст прямо на вашем компьютере.' },
+    { h: 'Он ищет в ваших материалах', p: 'Резюме, прайс, договор, презентация или фото заметок. Вы добавляете их в чат до звонка, и ответы опираются прежде всего на них.' },
+    { h: 'Вы читаете ответ', p: 'Через пару секунд одно-два предложения появляются прямо под веб-камерой. Взгляд остаётся на собеседнике.' },
+    { h: 'Руки лежат на столе', p: 'Включите суфлёра перед звонком и забудьте о нём. Он сам понимает, где вопрос, а где просто болтовня.' }
+  ],
+  cap: { idle: 'Суфлёр готов', listening: 'Слушаю собеседника', thinking: 'Подбираю ответ', end: 'Закончить' },
+  call: { host: 'Интервьюер', client: 'Клиент', supplier: 'Покупатель', you: 'Вы', tools: ['Звук', 'Видео', 'Участники', 'Чат', 'Экран'], leave: 'Выйти' },
+  docs: ['Резюме', 'Вакансия', 'Прайс', 'Презентация', 'Заметки'],
+  demo: {
+    h: 'Выберите звонок и посмотрите, как он отвечает',
+    p: 'Это примеры разговоров. Капсула выглядит и ведёт себя так же, как настоящая.',
+    replay: 'Ещё раз', from: 'Отвечает по',
+    items: [
+      { t: 'Собеседование', d: 'Точные ответы на технические и личные вопросы', who: 'host', files: ['Резюме.pdf', 'Заметки PostgreSQL.docx'],
+        q: 'Как индекс ускоряет запрос в PostgreSQL?',
+        a: 'B-tree индекс хранит ключи упорядоченными, поэтому строка находится за логарифмическое время без просмотра всей таблицы. Цена — более медленная запись и место на диске.' },
+      { t: 'Переговоры', d: 'Цены и условия из ваших документов', who: 'supplier', files: ['Прайс 2027.xlsx', 'Договор.pdf'],
+        q: 'Какую скидку вы дадите на заказ от 500 штук?',
+        a: 'От 500 штук цена ниже на 12%, а доставка за наш счёт. Зафиксируем её до конца марта, если подпишем договор в этом месяце.' },
+      { t: 'Звонок с клиентом', d: 'Сроки и решения без «я уточню»', who: 'client', files: ['План проекта.pptx', 'Заметки встречи.pdf'],
+        q: 'Когда новый сайт будет готов к запуску?',
+        a: 'Запускаемся 14 апреля. Дизайн утверждён, каталог будет готов до конца февраля, а март оставляем на оплату и тестирование.' }
+    ]
+  },
+  share: {
+    h: 'Вы видите капсулу. Они — нет.',
+    p: 'Когда вы показываете экран, капсула и окно Sufler не попадают ни в показ, ни в запись, ни на снимки экрана. В настройках это можно выключить.',
+    you: 'Ваш экран', they: 'Что видят они', drag: 'Потяните, чтобы сравнить', slide: 'Продажи по кварталам',
+    note: 'Телефон или камера, направленные на ваш экран, капсулу увидят.'
+  },
+  app: {
+    h: 'Отдельный чат для каждого разговора',
+    p: 'Опишите, с кем говорите, и перетащите файлы. В следующий раз просто откройте чат и включите суфлёра.',
+    alt: 'Окно Sufler: чат для собеседования бэкенд-разработчика с четырьмя PDF-файлами',
+    facts: [
+      ['Помещаются целые книги', 'PDF, Word, Excel, PowerPoint, текст и фото. На фото нейросеть читает и рукопись, и схемы.'],
+      ['Вы выбираете, как он говорит', 'Полными разговорными фразами или по-деловому: только число, термин или формула.'],
+      ['Говорит на вашем языке', 'В программе 10 языков. Отвечает обычно на том языке, на котором говорит собеседник.'],
+      ['Каждый звонок записан', 'Текст разговора вместе с подсказками остаётся в чате на вашем компьютере.']
+    ]
+  },
+  data: {
+    h: 'Что остаётся у вас, а что нет',
+    here: 'Остаётся на компьютере', out: 'Уходит вашей нейросети',
+    hereList: ['Звук ваших звонков', 'Чаты и файлы', 'Тексты разговоров', 'Ключ нейросети, зашифрованный'],
+    outList: ['Текст разговора', 'Материалы этого чата'],
+    note: 'Текст идёт напрямую с вашего компьютера в Google Gemini или Anthropic Claude, с вашим собственным ключом.',
+    link: 'Политика приватности (на английском)'
+  },
+  get: {
+    h: 'Скачать Sufler', free: 'Бесплатно',
+    win: 'Windows', arm: 'Mac с чипом Apple', x64: 'Mac с Intel', forYou: 'Для этого компьютера',
+    winReq: 'Windows 10 или 11, 64-bit', macReq: 'macOS 13 или новее',
+    macNote: 'Версия для Mac совсем новая, на настоящем звонке её ещё не проверяли. Надёжнее иметь macOS 14.2 или новее.',
+    chip: 'Не знаете, какой у вас Mac? Откройте меню Apple, затем «Об этом Mac».',
+    phone: 'Sufler работает на компьютере. Откройте эту страницу там или отправьте себе ссылку.', send: 'Отправить ссылку', copied: 'Ссылка скопирована',
+    ver: 'версия {v}, {date}', size: '{n} МБ',
+    whatH: 'Что именно вы скачиваете',
+    what: [
+      ['Программа', '{winSize} МБ для Windows, около {macSize} МБ для Mac. Устанавливается как обычная программа.'],
+      ['Распознавание речи', 'Ещё 672 МБ, один раз. Программа предложит его при первом запуске, дальше оно работает без интернета.'],
+      ['Ключ нейросети', 'Нужен ваш собственный ключ Google Gemini или Anthropic Claude. У Gemini есть бесплатный лимит, но на долгий звонок его может не хватить.']
+    ],
+    signin: ['Вход через Google', 'Одно нажатие при первом запуске. Мы получаем только имя, почту и фото профиля.'],
+    stepsH: 'Первый запуск',
+    winSteps: [
+      ['Откройте Sufler-Setup.exe', 'Программа установится сама и создаст ярлык на рабочем столе.'],
+      ['Windows покажет предупреждение', '«Система Windows защитила ваш компьютер»: у программы ещё нет цифровой подписи. Нажмите «Подробнее», затем «Выполнить в любом случае». На некоторых компьютерах с Windows 11 функция Smart App Control может заблокировать запуск полностью.'],
+      ['Добавьте ключ нейросети', 'Получите его в {gemini} и вставьте в «Настройки → Нейросеть».'],
+      ['Создайте чат и включите', 'Добавьте материалы, нажмите «Включить суфлёра» и заходите в звонок.']
+    ],
+    macSteps: [
+      ['Перетащите Sufler в «Программы»', 'Откройте скачанный файл .dmg.'],
+      ['Разрешите запуск', 'У программы ещё нет подписи Apple. Нажмите «Готово», откройте «Системные настройки → Конфиденциальность и безопасность», прокрутите вниз и нажмите «Всё равно открыть». На macOS 13 и 14 щёлкните программу правой кнопкой и выберите «Открыть».'],
+      ['Разрешите звук', 'macOS спросит про микрофон и звук системы. Суфлёру нужны оба, чтобы слышать звонок.'],
+      ['Добавьте ключ нейросети', 'Получите его в {gemini} и вставьте в «Настройки → Нейросеть». Потом создайте чат и включите суфлёра.']
+    ]
+  },
+  faq: {
+    h: 'Прежде чем установить',
+    items: [
+      ['Сколько это стоит?', 'Программа бесплатная. Вы платите только нейросети за использованное или ничего, если хватает бесплатного лимита Gemini.'],
+      ['Безопасен ли бесплатный Gemini для секретных данных?', 'Нет. На бесплатном тарифе Google может использовать присланное для улучшения своих продуктов. Для конфиденциальных разговоров, а также в ЕС, Великобритании и Швейцарии нужен платный тариф. Gemini API доступен с 18 лет.'],
+      ['Какие языки он понимает?', '25 европейских языков, среди них украинский, английский, русский, немецкий, французский, испанский и польский.'],
+      ['Работает ли без интернета?', 'Распознавание речи — да. Для ответов нужен интернет, потому что нейросеть работает в Google или Anthropic.'],
+      ['Как обновлять?', 'На Windows программа обновляется сама, но не во время звонка. На Mac она сообщит о новой версии, а скачать её можно здесь.'],
+      ['Можно ли им пользоваться?', 'Sufler превращает разговор в текст. Предупредите собеседника, если этого требует закон, и не пользуйтесь программой там, где посторонняя помощь запрещена.']
+    ]
+  },
+  foot: { by: 'Разработчик — Андрей Соколов', speech: 'Распознавание речи: NVIDIA Parakeet TDT 0.6b v3, CC BY 4.0', ask: 'Что-то не работает?', issue: 'Сообщить о проблеме', mail: 'Написать письмо', source: 'Все версии' }
+}
+
+export const TEXT = { en, uk, ru }

@@ -1,0 +1,54 @@
+# Собирает и публикует сайт. Запускается сам: при правке сайта, при выходе
+# версии и раз в сутки (файлы для Mac докладывают в готовый выпуск отдельно, а
+# об этом GitHub не сообщает).
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site.yml']
+  release:
+    types: [published, edited, deleted, unpublished]
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      # При событии выпуска GitHub берёт код его тега. Сайт всегда собираем из main.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+      - id: deploy
+        uses: actions/deploy-pages@v5
