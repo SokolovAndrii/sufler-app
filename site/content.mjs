@@ -104,7 +104,7 @@ const en = {
       ['Am I allowed to use it?', 'Sufler turns the conversation into text. Tell the other person if the law requires it, and don’t use it where outside help isn’t allowed.']
     ]
   },
-  foot: { by: 'Made by Andrii Sokolov', speech: 'Speech recognition: NVIDIA Parakeet TDT 0.6b v3, CC BY 4.0', ask: 'Something not working?', issue: 'Report a problem', mail: 'Write an email', source: 'All versions' }
+  foot: { by: 'Made by Andrii Sokolov', speech: 'Speech recognition: NVIDIA Parakeet TDT 0.6b v3, CC BY 4.0', ask: 'Something not working?', issue: 'Report a problem', mail: 'Write an email', source: 'What’s new in this version' }
 }
 
 const uk = {
@@ -208,7 +208,7 @@ const uk = {
       ['Чи можна ним користуватися?', 'Sufler перетворює розмову на текст. Попередьте співрозмовника, якщо цього вимагає закон, і не користуйтеся програмою там, де стороння допомога заборонена.']
     ]
   },
-  foot: { by: 'Розробник — Андрій Соколов', speech: 'Розпізнавання мови: NVIDIA Parakeet TDT 0.6b v3, CC BY 4.0', ask: 'Щось не працює?', issue: 'Повідомити про проблему', mail: 'Написати листа', source: 'Усі версії' }
+  foot: { by: 'Розробник — Андрій Соколов', speech: 'Розпізнавання мови: NVIDIA Parakeet TDT 0.6b v3, CC BY 4.0', ask: 'Щось не працює?', issue: 'Повідомити про проблему', mail: 'Написати листа', source: 'Що нового в цій версії' }
 }
 
 const ru = {
@@ -312,7 +312,7 @@ const ru = {
       ['Можно ли им пользоваться?', 'Sufler превращает разговор в текст. Предупредите собеседника, если этого требует закон, и не пользуйтесь программой там, где посторонняя помощь запрещена.']
     ]
   },
-  foot: { by: 'Разработчик — Андрей Соколов', speech: 'Распознавание речи: NVIDIA Parakeet TDT 0.6b v3, CC BY 4.0', ask: 'Что-то не работает?', issue: 'Сообщить о проблеме', mail: 'Написать письмо', source: 'Все версии' }
+  foot: { by: 'Разработчик — Андрей Соколов', speech: 'Распознавание речи: NVIDIA Parakeet TDT 0.6b v3, CC BY 4.0', ask: 'Что-то не работает?', issue: 'Сообщить о проблеме', mail: 'Написать письмо', source: 'Что нового в этой версии' }
 }
 
 export const TEXT = { en, uk, ru }

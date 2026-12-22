@@ -160,7 +160,7 @@ function page(lang) {
 <footer class="foot band">
   <a class="brand" href="#top">${logo}<span>Sufler</span></a>
   <div><p>${t.foot.ask}</p><a href="${REPO}/issues">${t.foot.issue}</a>${MAIL ? `<a href="mailto:${esc(MAIL)}?subject=Sufler">${t.foot.mail}</a>` : ''}</div>
-  <div><a href="${REPO}/releases">${t.foot.source}</a><a href="${root}privacy">${t.nav.privacy}</a></div>
+  <div><a href="${REPO}/releases/latest">${t.foot.source}</a><a href="${root}privacy">${t.nav.privacy}</a></div>
   <small>© ${new Date().getUTCFullYear()} ${t.foot.by}. ${t.foot.speech}</small>
 </footer>
 <script type="application/json" id="data">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>
