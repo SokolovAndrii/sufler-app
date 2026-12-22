@@ -124,6 +124,7 @@ function curtain(side, W, H, z, open) {
 /* ───── ноутбук ───── */
 
 const LW = 3.3, LD = 2.25, LH = 2.16, BT = 0.1
+const SW = 3.12, SH = SW * 0.625
 
 function keyboard() {
   const rows = [
@@ -209,7 +210,6 @@ function laptop(callTex) {
   back.position.set(0, LH / 2, -0.05)
   const glass = add(slab(LW - 0.03, LH - 0.03, 0.008, 0.125, 0.002), new MeshPhysicalMaterial({ color: '#050407', roughness: 0.12, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06 }), lid)
   glass.position.set(0, LH / 2, 0)
-  const SW = 3.12, SH = SW * 0.625
   const screen = new Mesh(new PlaneGeometry(SW, SH), new MeshBasicMaterial({ map: callTex, toneMapped: false }))
   screen.position.set(0, LH / 2 - 0.025, 0.0095)
   lid.add(screen)
@@ -522,13 +522,18 @@ export function createStage(el, { items, cap, call, docs, still }) {
   papers.forEach((m) => rig.add(m))
   const homes = [[-1.35, 2.5, 0.3], [0.75, 2.72, -0.2], [-1.42, 1.3, 0.8], [1.3, 1.5, 0.75], [-0.3, 2.95, -0.7]]
 
-  // Голос: столбики летят от собеседника на экране к капсуле
-  const curve = new CatmullRomCurve3([new Vector3(-0.15, 1.02, -1.15), new Vector3(-0.75, 0.85, -0.2), new Vector3(-1.35, 1.25, 0.45), new Vector3(-1.25, 1.85, -0.2), new Vector3(-0.42, 2.03, -1.3)])
-  const VN = 74
-  const voice = new InstancedMesh(new RoundedBoxGeometry(0.02, 1, 0.02, 2, 0.008), new MeshBasicMaterial({ color: LIME, toneMapped: false }), VN)
+  // Голос: ровная волна в плоскости экрана. Выходит сбоку от лица, огибает его и
+  // втекает в левый край капсулы. Столбики стоят поперёк пути, поэтому не слипаются.
+  const onScreen = (x, y) => new Vector3((x - 0.5) * SW, LH / 2 - 0.025 + (0.5 - y) * SH, 0.07)
+  const curve = new CatmullRomCurve3([onScreen(0.335, 0.72), onScreen(0.282, 0.6), onScreen(0.262, 0.44), onScreen(0.275, 0.27), onScreen(0.315, 0.13), onScreen(0.375, 0.055)])
+  const VN = 46
+  const voice = new InstancedMesh(new RoundedBoxGeometry(0.014, 1, 0.006, 2, 0.003), new MeshBasicMaterial({ color: LIME, toneMapped: false }), VN)
   voice.frustumCulled = false
-  rig.add(voice)
-  const vp = Array.from({ length: VN }, (_, i) => curve.getPointAt(i / (VN - 1)))
+  pc.lid.add(voice)
+  const vp = Array.from({ length: VN }, (_, i) => {
+    const u = i / (VN - 1), d = curve.getTangentAt(u)
+    return { p: curve.getPointAt(u), a: Math.atan2(d.y, d.x) }
+  })
 
   let W = 1, H = 1, tall = false
   function resize() {
@@ -636,10 +641,10 @@ export function createStage(el, { items, cap, call, docs, still }) {
     voice.visible = vis > 0.01
     if (voice.visible) {
       vp.forEach((q, n) => {
-        const u = n / VN, env = Math.sin(Math.PI * u)
-        const h = Math.abs(Math.sin(u * 26 - t * 7) * Math.sin(u * 11 - t * 3.1)) * 0.6 * env + 0.014
-        o.position.copy(q)
-        o.rotation.set(0, 0, 0)
+        const u = n / (VN - 1), env = Math.sin(Math.PI * u) ** 0.8
+        const h = (0.3 + 0.7 * Math.abs(Math.sin(u * 15 - t * 5) * Math.cos(u * 6.5 - t * 2.3))) * 0.2 * env + 0.014
+        o.position.copy(q.p)
+        o.rotation.set(0, 0, q.a)
         o.scale.set(1, h * vis + 0.004, 1)
         o.updateMatrix()
         voice.setMatrixAt(n, o.matrix)
