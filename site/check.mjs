@@ -93,7 +93,7 @@ const tests = {
       await p.waitForTimeout(3500)
       await shot(p, `phone-uk-${w}`)
       ok(`телефон ${w}: установщик не предлагается`, await p.getAttribute('[data-get]', 'href') === '#download' && await p.locator('.phone-note').isVisible())
-      const wide = await p.evaluate(() => [...document.querySelectorAll('main *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !e.closest('.stage,.window,.isl,.wire') }).map((e) => e.tagName + '.' + e.className).slice(0, 4))
+      const wide = await p.evaluate(() => [...document.querySelectorAll('main *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !e.closest('.stage,.window,.isl,.belt') }).map((e) => e.tagName + '.' + e.className).slice(0, 4))
       ok(`телефон ${w}: ничего не вылезает за край`, !wide.length, wide.join())
       await p.done()
     }

@@ -27,6 +27,8 @@ const I = {
   arrow: icon('M12 5v14m-6-6 6 6 6-6'),
   replay: icon('M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4'),
   tick: icon('M5 12.5l4.5 4.5L19 7.5'),
+  chat: icon('M4 5h16v11H10l-5 4v-4H4z'),
+  lock: icon('M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'),
   file: icon('M6 3h8l4 4v14H6zM14 3v4h4')
 }
 const logo = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2"><ellipse cx="32" cy="32" rx="26" ry="10.5" transform="rotate(45 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10.5" transform="rotate(-45 32 32)"/></g><rect x="26" y="28.5" width="12" height="7" rx="3.5" fill="currentColor"/></svg>'
@@ -70,6 +72,18 @@ function page(lang) {
   const faq = [...t.faq.items, ...(atLeast(files.win.version, '0.1.4') ? [t.faq.del] : [])]
   const steps = (list) => list.map(([h, p]) => `<li><h4>${f(h)}</h4><p>${f(p)}</p></li>`).join('')
   const data = { cap: t.cap, call: t.call, docs: t.docs, items: t.demo.items, copied: t.get.copied, hero: { win: t.hero.win, mac: t.hero.mac, phone: t.hero.phone } }
+  // Картинки к преимуществам: по порядку t.adv.facts
+  const hi = ['Hello', 'Вітаю', 'Hola', 'Bonjour', 'Cześć', 'Hallo', 'Ciao', 'Olá', 'Ahoj', 'Hej']
+  const belt = (l) => `<div class="belt"><p>${[...l, ...l].map((w) => `<span>${w}</span>`).join('')}</p></div>`
+  const wave = `<span class="wave">${'<b></b>'.repeat(7)}</span>`
+  const pics = [
+    `<b class="zero">${t.get.price}</b>`,
+    '<div class="talk"><p class="chat"><i></i><i></i></p><p class="ask">?</p><p class="chat short"><i></i></p></div>',
+    `<div class="fan">${['PDF', 'DOCX', 'XLSX', 'PPTX', 'JPG'].map((x, n) => `<span style="--n:${n - 2}"><em>${x}</em><i></i><i></i><i></i></span>`).join('')}</div><div class="drop"><u></u><u></u><u></u></div>`,
+    belt(hi.slice(0, 5)) + belt(hi.slice(5)),
+    `<div class="mine">${wave}<span>${I.chat}</span><span>${I.file}</span><span>${I.lock}</span></div><div class="line"><i></i><i></i></div><div class="ai">AI</div>`,
+    '<div class="log"><p><time>13:06</time><i></i></p><p class="me"><i></i></p><p><time>13:07</time><i></i></p><p class="me"><i></i></p></div>'
+  ]
   const isl = (n) => `<div class="isl" data-mode="answer"><div class="isl-in"><p class="isl-q">${esc(t.demo.items[n].q)}</p><p class="isl-a">${esc(t.demo.items[n].a)}</p></div></div>`
 
   return `${head(lang, { title: t.title, desc: t.desc, path: lang === 'en' ? '' : lang + '/', root })}
@@ -127,7 +141,7 @@ function page(lang) {
       <h3>${f(t.app.h)}</h3><p>${f(t.app.p)}</p>
     </div>
   </div>
-  <dl>${t.adv.facts.map(([h, p], i) => `<div><dt>${f(h)}</dt><dd>${f(p)}${i === 4 ? ` <a href="${root}privacy">${t.adv.link}</a>` : ''}</dd></div>`).join('')}</dl>
+  <ul class="tiles">${t.adv.facts.map(([h, p], i) => `<li class="tile t${i}"><div class="pic" aria-hidden="true">${pics[i]}</div><div class="say"><h3>${f(h)}</h3><p>${f(p)}${i === 4 ? ` <a href="${root}privacy">${t.adv.link}</a>` : ''}</p></div></li>`).join('')}</ul>
 </section>
 
 <section class="get band" id="download">
