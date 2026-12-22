@@ -26,6 +26,7 @@ const I = {
   mac: icon('M5 5h14v10H5zM3 19h18M9 15v4M15 15v4'),
   arrow: icon('M12 5v14m-6-6 6 6 6-6'),
   replay: icon('M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4'),
+  tick: icon('M5 12.5l4.5 4.5L19 7.5'),
   file: icon('M6 3h8l4 4v14H6zM14 3v4h4')
 }
 const logo = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2"><ellipse cx="32" cy="32" rx="26" ry="10.5" transform="rotate(45 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10.5" transform="rotate(-45 32 32)"/></g><rect x="26" y="28.5" width="12" height="7" rx="3.5" fill="currentColor"/></svg>'
@@ -62,7 +63,7 @@ function page(lang) {
   const vars = { winVer: files.win.version, winSize: files.win.mb, macSize: macs.length ? Math.max(...macs.map((m) => m.mb)) : '' }
   const f = (s) => esc(s).replace(/\{(\w+)\}/g, (m, k) => (k === 'gemini' ? '<a href="https://aistudio.google.com/apikey">Google AI Studio</a>' : (vars[k] ?? m)))
   const one = (file, key, name, req, ic) =>
-    file ? `<a class="file" data-os="${key}" href="${file.url}"><span class="tag">${t.get.forYou}</span>${ic}<b>${name}</b><span>${req}</span><small>${esc(t.get.size.replace('{n}', file.mb))} · ${esc(t.get.ver.replace('{v}', file.version).replace('{date}', date(file.date)))}</small><i>${I.down}</i></a>` : ''
+    file ? `<a class="file" data-os="${key}" href="${file.url}"><span class="tag">${t.get.forYou}</span>${ic}<b>${name}</b><span>${req}</span><small>${t.get.free} · ${esc(t.get.size.replace('{n}', file.mb))} · ${esc(t.get.ver.replace('{v}', file.version).replace('{date}', date(file.date)))}</small><i>${I.down}</i></a>` : ''
   // Вход через Google появился в 0.1.3: пока выложена 0.1.2, о нём молчим.
   const what = [...t.get.what, ...(atLeast(files.win.version, '0.1.3') ? [t.get.signin] : [])]
   const steps = (list) => list.map(([h, p]) => `<li><h4>${f(h)}</h4><p>${f(p)}</p></li>`).join('')
@@ -88,6 +89,7 @@ function page(lang) {
     <h1>${f(t.hero.h)}</h1>
     <p>${f(t.hero.p)}</p>
     <div class="row"><a class="btn" data-get href="${files.win.url}">${I.down}<span>${t.hero.win}</span></a><a class="btn ghost" href="#how">${I.arrow}<span>${t.hero.see}</span></a></div>
+    <p class="free"><b>${f(t.hero.free)}</b> ${f(t.hero.free2)}</p>
     <small>${f(t.hero.note)}</small>
   </div></div>
   ${t.beats.map((b, i) => `<div class="beat b${i + 1}"${i === 0 ? ' id="how"' : ''}><div><h2>${f(b.h)}</h2><p>${f(b.p)}</p></div></div>`).join('\n  ')}
@@ -134,7 +136,9 @@ function page(lang) {
 </section>
 
 <section class="get band" id="download">
-  <div class="get-head"><h2>${f(t.get.h)}</h2><b>${t.get.free}</b></div>
+  <h2>${f(t.get.h)}</h2>
+  <div class="price"><p><b>${t.get.price}</b><span>${t.get.free}</span></p><ul>${t.get.freeList.map((x) => `<li>${I.tick}${esc(x)}</li>`).join('')}</ul></div>
+  <p class="ai">${f(t.get.ai)}</p>
   <p class="phone-note"><span>${f(t.get.phone)}</span><button class="btn ink" type="button" data-share>${t.get.send}</button></p>
   <div class="files">
     ${one(files.win, 'win', t.get.win, t.get.winReq, I.win)}

@@ -50,6 +50,7 @@ const tests = {
     ok('windows: капсула нормального размера', sizes.every((x) => x > 0 && x < 1.9), `${Math.min(...sizes).toFixed(2)}…${Math.max(...sizes).toFixed(2)}`)
     ok('windows: главная кнопка качает .exe', (await p.getAttribute('[data-get]', 'href')).endsWith('Sufler-Setup.exe'))
     ok('windows: отмечен файл для этого компьютера', await p.locator('.file.mine[data-os=win]').count() === 1)
+    ok('windows: на первом экране написано, что бесплатно', await p.locator('.hero .free b').isVisible() && /free/i.test(await text(p, '[data-get]')))
     await p.waitForTimeout(2500)
     const fps = await p.evaluate(() => new Promise((r) => { let n = 0; const t = performance.now(); const f = () => { n++; const d = performance.now() - t; d > 2000 ? r(Math.round(n / d * 1000)) : requestAnimationFrame(f) }; f() }))
     console.log(`     кадров в секунду на главной: ${fps}`)

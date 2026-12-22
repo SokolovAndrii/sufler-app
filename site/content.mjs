@@ -5,14 +5,15 @@ export const LANGS = ['en', 'uk', 'ru']
 
 const en = {
   langName: 'English',
-  title: 'Sufler: AI prompter for interviews and business calls',
+  title: 'Sufler: free AI prompter for interviews and business calls',
   desc: 'Sufler listens to your Zoom, Google Meet or Teams call and shows a short, ready answer below your webcam, based on your own materials. Free for Windows and Mac.',
-  nav: { how: 'How it works', app: 'The app', get: 'Download', privacy: 'Privacy', support: 'Support', lang: 'Language', skip: 'Skip to download' },
+  nav: { how: 'How it works', app: 'The app', get: 'Download free', privacy: 'Privacy', support: 'Support', lang: 'Language', skip: 'Skip to download' },
   hero: {
     h: 'The answer, right under your camera',
     p: 'Sufler is a desktop app that listens to your video call, understands the question and shows a short answer where you are already looking. You say it in your own words.',
-    win: 'Download for Windows', mac: 'Download for Mac', phone: 'See what you download', see: 'See how it works',
-    note: 'Free early version {winVer}. Windows 10/11 and macOS 13+.'
+    win: 'Download free for Windows', mac: 'Download free for Mac', phone: 'See what you download', see: 'See how it works',
+    free: 'The app is completely free', free2: 'No card, no trial period, every feature is open.',
+    note: 'Early version {winVer}. Windows 10/11 and macOS 13+.'
   },
   beats: [
     { h: 'They ask a question', p: 'Sufler hears the other person through your computer sound: Zoom, Google Meet, Teams or any other call. Speech turns into text right on your computer.' },
@@ -65,7 +66,9 @@ const en = {
     link: 'Read the privacy policy'
   },
   get: {
-    h: 'Download Sufler', free: 'Free',
+    h: 'Download Sufler', free: 'Free', price: '$0',
+    freeList: ['No bank card', 'No trial period', 'Every feature is open', 'No ads'],
+    ai: 'You connect the AI with your own key. Google Gemini has a free limit. If you need more, you pay Google or Anthropic directly, not us.',
     win: 'Windows', arm: 'Mac with Apple chip', x64: 'Mac with Intel', forYou: 'For this computer',
     winReq: 'Windows 10 or 11, 64-bit', macReq: 'macOS 13 or later',
     macNote: 'The Mac version is brand new and has not been tested on a real call yet. macOS 14.2 or later is the safer choice.',
@@ -109,14 +112,15 @@ const en = {
 
 const uk = {
   langName: 'Українська',
-  title: 'Sufler: AI-суфлер для співбесід і ділових дзвінків',
+  title: 'Sufler: безкоштовний AI-суфлер для співбесід і ділових дзвінків',
   desc: 'Sufler слухає ваш дзвінок у Zoom, Google Meet або Teams і показує коротку готову відповідь під вебкамерою, з опорою на ваші матеріали. Безкоштовно для Windows і Mac.',
-  nav: { how: 'Як це працює', app: 'Програма', get: 'Завантажити', privacy: 'Приватність', support: 'Підтримка', lang: 'Мова', skip: 'До завантаження' },
+  nav: { how: 'Як це працює', app: 'Програма', get: 'Завантажити безкоштовно', privacy: 'Приватність', support: 'Підтримка', lang: 'Мова', skip: 'До завантаження' },
   hero: {
     h: 'Відповідь просто під камерою',
     p: 'Sufler — програма для комп’ютера, яка слухає ваш відеодзвінок, розуміє запитання і показує коротку відповідь там, куди ви й так дивитеся. Ви кажете її своїми словами.',
-    win: 'Завантажити для Windows', mac: 'Завантажити для Mac', phone: 'Що саме я завантажую', see: 'Як це працює',
-    note: 'Безкоштовна рання версія {winVer}. Windows 10/11 і macOS 13+.'
+    win: 'Завантажити безкоштовно', mac: 'Завантажити безкоштовно для Mac', phone: 'Що саме я завантажую', see: 'Як це працює',
+    free: 'Програма повністю безкоштовна', free2: 'Без картки, без пробного періоду, усі функції відкриті.',
+    note: 'Рання версія {winVer}. Windows 10/11 і macOS 13+.'
   },
   beats: [
     { h: 'Вас запитують', p: 'Sufler чує співрозмовника через звук комп’ютера: Zoom, Google Meet, Teams чи будь-який інший дзвінок. Мова стає текстом просто на вашому комп’ютері.' },
@@ -169,7 +173,9 @@ const uk = {
     link: 'Політика приватності (англійською)'
   },
   get: {
-    h: 'Завантажити Sufler', free: 'Безкоштовно',
+    h: 'Завантажити Sufler', free: 'Безкоштовно', price: '0 ₴',
+    freeList: ['Без банківської картки', 'Без пробного періоду', 'Усі функції відкриті', 'Без реклами'],
+    ai: 'Нейромережу ви підключаєте своїм ключем. У Google Gemini є безкоштовний ліміт. Якщо його замало, ви платите напряму Google або Anthropic, а не нам.',
     win: 'Windows', arm: 'Mac із чипом Apple', x64: 'Mac з Intel', forYou: 'Для цього комп’ютера',
     winReq: 'Windows 10 або 11, 64-bit', macReq: 'macOS 13 або новіша',
     macNote: 'Версія для Mac зовсім нова, на справжньому дзвінку її ще не перевіряли. Надійніше мати macOS 14.2 або новішу.',
@@ -213,14 +219,15 @@ const uk = {
 
 const ru = {
   langName: 'Русский',
-  title: 'Sufler: AI-суфлёр для собеседований и деловых звонков',
+  title: 'Sufler: бесплатный AI-суфлёр для собеседований и деловых звонков',
   desc: 'Sufler слушает ваш звонок в Zoom, Google Meet или Teams и показывает короткий готовый ответ под веб-камерой, с опорой на ваши материалы. Бесплатно для Windows и Mac.',
-  nav: { how: 'Как это работает', app: 'Программа', get: 'Скачать', privacy: 'Приватность', support: 'Поддержка', lang: 'Язык', skip: 'К скачиванию' },
+  nav: { how: 'Как это работает', app: 'Программа', get: 'Скачать бесплатно', privacy: 'Приватность', support: 'Поддержка', lang: 'Язык', skip: 'К скачиванию' },
   hero: {
     h: 'Ответ прямо под камерой',
     p: 'Sufler — программа для компьютера, которая слушает ваш видеозвонок, понимает вопрос и показывает короткий ответ там, куда вы и так смотрите. Вы говорите его своими словами.',
-    win: 'Скачать для Windows', mac: 'Скачать для Mac', phone: 'Что именно я скачиваю', see: 'Как это работает',
-    note: 'Бесплатная ранняя версия {winVer}. Windows 10/11 и macOS 13+.'
+    win: 'Скачать бесплатно', mac: 'Скачать бесплатно для Mac', phone: 'Что именно я скачиваю', see: 'Как это работает',
+    free: 'Программа полностью бесплатная', free2: 'Без карты, без пробного периода, все функции открыты.',
+    note: 'Ранняя версия {winVer}. Windows 10/11 и macOS 13+.'
   },
   beats: [
     { h: 'Вам задают вопрос', p: 'Sufler слышит собеседника через звук компьютера: Zoom, Google Meet, Teams или любой другой звонок. Речь превращается в текст прямо на вашем компьютере.' },
@@ -273,7 +280,9 @@ const ru = {
     link: 'Политика приватности (на английском)'
   },
   get: {
-    h: 'Скачать Sufler', free: 'Бесплатно',
+    h: 'Скачать Sufler', free: 'Бесплатно', price: '$0',
+    freeList: ['Без банковской карты', 'Без пробного периода', 'Все функции открыты', 'Без рекламы'],
+    ai: 'Нейросеть вы подключаете своим ключом. У Google Gemini есть бесплатный лимит. Если его мало, вы платите напрямую Google или Anthropic, а не нам.',
     win: 'Windows', arm: 'Mac с чипом Apple', x64: 'Mac с Intel', forYou: 'Для этого компьютера',
     winReq: 'Windows 10 или 11, 64-bit', macReq: 'macOS 13 или новее',
     macNote: 'Версия для Mac совсем новая, на настоящем звонке её ещё не проверяли. Надёжнее иметь macOS 14.2 или новее.',
