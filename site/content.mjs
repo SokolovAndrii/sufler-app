@@ -7,58 +7,43 @@ const en = {
   langName: 'English',
   title: 'Sufler: free AI prompter for interviews and business calls',
   desc: 'Sufler listens to your Zoom, Google Meet or Teams call and shows a short, ready answer below your webcam, based on your own materials. Free for Windows and Mac.',
-  nav: { how: 'How it works', app: 'Advantages', get: 'Download free', privacy: 'Privacy', support: 'Support', lang: 'Language', skip: 'Skip to download' },
+  nav: { how: 'What it does', app: 'Good to know', get: 'Download free', privacy: 'Privacy', support: 'Support', lang: 'Language', skip: 'Skip to download' },
   hero: {
     h: 'The answer, right under your camera',
-    p: 'Sufler is a desktop app that listens to your video call, understands the question and shows a short answer where you are already looking. You say it in your own words.',
-    win: 'Download free for Windows', mac: 'Download free for Mac', phone: 'See what you download', see: 'See how it works',
-    free: 'The app is completely free', free2: 'No card, no trial period, every feature is open.',
+    p: 'Sufler listens to your video call and shows a short, ready answer right where you are looking.',
+    win: 'Download free for Windows', mac: 'Download free for Mac', phone: 'See what you download',
+    free: 'Free:', free2: 'no card, no trial period, no ads.',
     note: 'Early version {winVer}. Windows 10/11 and macOS 13+.'
   },
-  beats: [
-    { h: 'They ask, it checks your materials', p: 'Sufler hears the question in Zoom, Google Meet, Teams or any other call and looks in what you added before it: a résumé, a price list, a contract, slides, photos of notes. Nothing added? It answers from what the AI already knows.' },
-    { h: 'You read the answer', p: 'One or two sentences appear just below the webcam a couple of seconds later. Your eyes stay on the other person.' }
+  // Фильм на первом экране: пять функций на одном звонке
+  steps: [
+    { h: 'Hears the question', p: 'Zoom, Google Meet, Teams or any other call. The sound is recognized on your computer.' },
+    { h: 'Looks in your files', p: 'Price list, contract, résumé, slides, photos of notes. No files? It answers from what the AI knows.' },
+    { h: 'Shows the answer', p: 'One or two sentences by the camera. Your eyes stay on the other person, your hands on the desk.' },
+    { h: 'Sees your screen', p: 'Turn this on for a chat, and it answers about what is on the screen and frames the right spot.' },
+    { h: 'Hidden from others', p: 'The capsule is not in screen sharing, recordings or screenshots. A camera pointed at your screen will see it.' }
   ],
-  cap: { idle: 'Sufler is ready', listening: 'Listening', thinking: 'Finding the answer', end: 'End' },
-  call: { host: 'Interviewer', client: 'Client', supplier: 'Supplier', you: 'You', tools: ['Mute', 'Video', 'People', 'Chat', 'Share'], leave: 'Leave' },
-  docs: ['Resume', 'Job description', 'Price list', 'Slides', 'Notes'],
-  demo: {
-    h: 'Choose a call and watch it answer',
-    p: 'These are sample conversations. The capsule looks and behaves like the real one.',
-    replay: 'Play again', from: 'Answers from',
-    items: [
-      { t: 'Job interview', d: 'Precise answers to technical and personal questions', who: 'host', files: ['Resume.pdf', 'PostgreSQL notes.docx'],
-        q: 'How does an index speed up a query in PostgreSQL?',
-        a: 'A B-tree index keeps keys sorted, so the row is found in logarithmic time without scanning the whole table. The cost is slower writes and extra disk space.' },
-      { t: 'Negotiation', d: 'Prices and terms from your own documents', who: 'supplier', files: ['Price list 2027.xlsx', 'Contract.pdf'],
-        q: 'What discount can we expect if we order 500 units?',
-        a: 'From 500 units the price drops by 12%, and delivery is on us. We can fix it until the end of March if the contract is signed this month.' },
-      { t: 'Client call', d: 'Dates and decisions without “I’ll get back to you”', who: 'client', files: ['Project plan.pptx', 'Meeting notes.pdf'],
-        q: 'When will the new website be ready to launch?',
-        a: 'We launch on 14 April. The design is approved, the catalogue goes live by the end of February, and March is for payments and testing.' }
-    ]
+  story: {
+    label: 'Example call: a buyer asks about a discount, Sufler finds it in the price list and shows the answer below the camera',
+    pause: 'Pause', play: 'Play', mine: 'Your screen', theirs: 'What they see',
+    ask: 'What discount do we get for 500 units?',
+    say: 'From 500 units the price drops by 12%, and delivery is on us. We hold this price until the end of March.',
+    ask2: 'Which quarter grew the most?',
+    say2: 'The fourth: 285 against 190 in the third, so plus 50%.',
+    slide: 'Sales', q: 'Q', docs: ['Contract', 'Price list', 'Slides'], cols: ['Units', 'Discount']
   },
-  adv: {
-    h: 'Why it helps on a call',
-    facts: [
-      ['Your hands stay on the desk', 'Turn it on before the call. It tells a question from small talk by itself, no keys to press.'],
-      ['Works with or without materials', 'Add PDF, Word, Excel, PowerPoint or photos, even whole books, and it relies on them. No materials? It answers from the AI’s general knowledge, and with Claude it can also search the web.'],
-      ['It speaks your language', 'It understands 25 European languages and usually answers in the language of the other person.'],
-      ['The sound never leaves your computer', 'Chats, files and transcripts are stored with you too. To get an answer, the text of the conversation and this chat’s materials go to Google Gemini or Anthropic Claude, with your own key.']
-    ],
-    chat: ['Did you find the link okay?', 'What discount for 500 units?', 'Let me grab a coffee'],
-    link: 'Read the privacy policy'
-  },
-  share: {
-    h: 'You see the capsule. They don’t.',
-    p: 'The capsule and the Sufler window stay out of screen sharing, recordings and screenshots. A phone or a camera pointed at your screen will still see them.',
-    you: 'Your screen', they: 'What they see', drag: 'Drag to compare', slide: 'Sales by quarter'
-  },
-  app: {
-    h: 'One chat for each conversation',
-    p: 'Describe who you are talking to and drop in your files. Next time, just open the chat and turn Sufler on. The transcript of every call stays there too.',
+  more: {
+    h: 'Turn it on before the call. That’s all.',
+    chat: ['A chat for every conversation', 'Describe who you are talking to and drop in your files, even whole books. The transcript of every call stays there too.'],
+    hands: ['It knows a question from small talk', 'Nothing to press during the call.'],
+    talk: ['Did you find the link okay?', 'When can you start?', 'Let me grab a coffee', 'How do you handle deadlines?'],
+    tongue: ['It answers in their language', 'Sufler understands 25 European languages.'],
+    safe: ['Your calls stay with you', 'To answer, the AI gets the text of the conversation, the files of this chat and, if you use it, a picture of your screen. It goes there directly, with your own key.'],
+    here: 'Your computer', list: ['Sound', 'Chats', 'Files', 'Transcripts'], text: 'text, files', link: 'Privacy policy',
     alt: 'The Sufler window: a chat for a backend interview with four PDF files added', zoom: 'Open the picture full size'
   },
+  cap: { idle: 'Sufler is ready', listening: 'Listening', thinking: 'Finding the answer', look: 'Screen', end: 'End' },
+  call: { host: 'Interviewer', client: 'Client', supplier: 'Supplier', you: 'You', tools: ['Mute', 'Video', 'People', 'Chat', 'Share'], leave: 'Leave' },
   get: {
     h: 'Download Sufler', free: 'Free', price: '$0',
     freeList: ['No bank card', 'No trial period', 'Every feature is open', 'No ads'],
@@ -110,58 +95,42 @@ const uk = {
   langName: 'Українська',
   title: 'Sufler: безкоштовний AI-суфлер для співбесід і ділових дзвінків',
   desc: 'Sufler слухає ваш дзвінок у Zoom, Google Meet або Teams і показує коротку готову відповідь під вебкамерою, з опорою на ваші матеріали. Безкоштовно для Windows і Mac.',
-  nav: { how: 'Як це працює', app: 'Переваги', get: 'Завантажити безкоштовно', privacy: 'Приватність', support: 'Підтримка', lang: 'Мова', skip: 'До завантаження' },
+  nav: { how: 'Що він уміє', app: 'Варто знати', get: 'Завантажити безкоштовно', privacy: 'Приватність', support: 'Підтримка', lang: 'Мова', skip: 'До завантаження' },
   hero: {
     h: 'Відповідь просто під камерою',
-    p: 'Sufler — програма для комп’ютера, яка слухає ваш відеодзвінок, розуміє запитання і показує коротку відповідь там, куди ви й так дивитеся. Ви кажете її своїми словами.',
-    win: 'Завантажити безкоштовно', mac: 'Завантажити безкоштовно для Mac', phone: 'Що саме я завантажую', see: 'Як це працює',
-    free: 'Програма повністю безкоштовна', free2: 'Без картки, без пробного періоду, усі функції відкриті.',
+    p: 'Sufler слухає ваш відеодзвінок і показує коротку готову відповідь саме там, куди ви дивитеся.',
+    win: 'Завантажити безкоштовно', mac: 'Завантажити безкоштовно для Mac', phone: 'Що саме я завантажую',
+    free: 'Безкоштовно:', free2: 'без картки, пробного періоду й реклами.',
     note: 'Рання версія {winVer}. Windows 10/11 і macOS 13+.'
   },
-  beats: [
-    { h: 'Вас запитують, він шукає у ваших матеріалах', p: 'Sufler чує запитання в Zoom, Google Meet, Teams чи будь-якому іншому дзвінку і шукає в тому, що ви додали заздалегідь: резюме, прайс, договір, презентація, фото нотаток. Нічого не додали? Відповість із загальних знань нейромережі.' },
-    { h: 'Ви читаєте відповідь', p: 'За кілька секунд одне-два речення з’являються просто під вебкамерою. Погляд лишається на співрозмовнику.' }
+  steps: [
+    { h: 'Чує запитання', p: 'Zoom, Google Meet, Teams чи будь-який інший дзвінок. Звук розпізнається на вашому комп’ютері.' },
+    { h: 'Шукає у ваших файлах', p: 'Прайс, договір, резюме, презентація, фото нотаток. Немає файлів — відповідає із загальних знань.' },
+    { h: 'Показує відповідь', p: 'Одне-два речення біля камери. Погляд лишається на співрозмовнику, руки — на столі.' },
+    { h: 'Бачить ваш екран', p: 'Увімкніть це в чаті, і він відповідатиме за тим, що на екрані, та обводитиме потрібне місце.' },
+    { h: 'Невидимий для інших', p: 'Капсули немає в показі екрана, у записі й на знімках. Камера, спрямована на екран, її побачить.' }
   ],
-  cap: { idle: 'Суфлер готовий', listening: 'Слухаю співрозмовника', thinking: 'Добираю відповідь', end: 'Завершити' },
-  call: { host: 'Інтерв’юер', client: 'Клієнтка', supplier: 'Покупець', you: 'Ви', tools: ['Звук', 'Відео', 'Учасники', 'Чат', 'Екран'], leave: 'Вийти' },
-  docs: ['Резюме', 'Опис вакансії', 'Прайс', 'Презентація', 'Нотатки'],
-  demo: {
-    h: 'Оберіть дзвінок і подивіться, як він відповідає',
-    p: 'Це приклади розмов. Капсула виглядає і поводиться так само, як справжня.',
-    replay: 'Ще раз', from: 'Відповідає за',
-    items: [
-      { t: 'Співбесіда', d: 'Точні відповіді на технічні й особисті запитання', who: 'host', files: ['Резюме.pdf', 'Нотатки PostgreSQL.docx'],
-        q: 'Як індекс прискорює запит у PostgreSQL?',
-        a: 'B-tree індекс тримає ключі впорядкованими, тож рядок знаходиться за логарифмічний час без перегляду всієї таблиці. Ціна — повільніший запис і додаткове місце на диску.' },
-      { t: 'Переговори', d: 'Ціни й умови з ваших документів', who: 'supplier', files: ['Прайс 2027.xlsx', 'Договір.pdf'],
-        q: 'Яку знижку ви дасте на замовлення від 500 штук?',
-        a: 'Від 500 штук ціна нижча на 12%, а доставка за наш рахунок. Зафіксуємо її до кінця березня, якщо підпишемо договір цього місяця.' },
-      { t: 'Дзвінок із клієнтом', d: 'Строки й рішення без «я уточню»', who: 'client', files: ['План проєкту.pptx', 'Нотатки зустрічі.pdf'],
-        q: 'Коли новий сайт буде готовий до запуску?',
-        a: 'Запускаємося 14 квітня. Дизайн погоджено, каталог буде готовий до кінця лютого, а березень лишаємо на оплату й тестування.' }
-    ]
+  story: {
+    label: 'Приклад дзвінка: покупець питає про знижку, Sufler знаходить її в прайсі й показує відповідь під камерою',
+    pause: 'Пауза', play: 'Далі', mine: 'Ваш екран', theirs: 'Що бачать вони',
+    ask: 'Яка в нас буде знижка на 500 штук?',
+    say: 'Від 500 штук ціна нижча на 12%, а доставка за наш рахунок. Цю ціну тримаємо до кінця березня.',
+    ask2: 'У якому кварталі зростання найбільше?',
+    say2: 'У четвертому: 285 проти 190 у третьому, тобто плюс 50%.',
+    slide: 'Продажі', q: 'кв.', docs: ['Договір', 'Прайс', 'Презентація'], cols: ['Кількість', 'Знижка']
   },
-  adv: {
-    h: 'Чим він допомагає на дзвінку',
-    facts: [
-      ['Руки лежать на столі', 'Увімкніть його перед дзвінком. Він сам відрізняє запитання від балачки, натискати нічого не треба.'],
-      ['Відповідає і без матеріалів', 'Додайте PDF, Word, Excel, PowerPoint чи фото, навіть цілі книжки, і він спиратиметься на них. Немає матеріалів — відповість із загальних знань нейромережі, а з Claude може ще й пошукати в інтернеті.'],
-      ['Говорить вашою мовою', 'Розуміє 25 європейських мов і відповідає зазвичай мовою співрозмовника.'],
-      ['Звук не покидає комп’ютер', 'Чати, файли й тексти розмов теж зберігаються у вас. Щоб отримати відповідь, текст розмови і матеріали цього чату йдуть до Google Gemini або Anthropic Claude, з вашим ключем.']
-    ],
-    chat: ['Легко знайшли посилання?', 'Яка знижка від 500 штук?', 'Я собі кави наллю'],
-    link: 'Політика приватності (англійською)'
-  },
-  share: {
-    h: 'Ви бачите капсулу. Вони — ні.',
-    p: 'Капсула і вікно Sufler не потрапляють ні в показ екрана, ні в запис, ні на знімки. Телефон або камера, спрямовані на ваш екран, їх побачать.',
-    you: 'Ваш екран', they: 'Що бачать вони', drag: 'Потягніть, щоб порівняти', slide: 'Продажі за кварталами'
-  },
-  app: {
-    h: 'Окремий чат для кожної розмови',
-    p: 'Опишіть, з ким говорите, і перетягніть файли. Наступного разу просто відкрийте чат і ввімкніть суфлера. Текст кожного дзвінка теж лишається тут.',
+  more: {
+    h: 'Увімкніть перед дзвінком. Це все.',
+    chat: ['Окремий чат для кожної розмови', 'Опишіть, з ким говорите, і перетягніть файли, навіть цілі книжки. Текст кожного дзвінка теж лишається тут.'],
+    hands: ['Відрізняє запитання від балачки', 'Під час дзвінка натискати нічого не треба.'],
+    talk: ['Легко знайшли посилання?', 'Коли зможете почати?', 'Я собі кави наллю', 'Як ви тримаєте строки?'],
+    tongue: ['Відповідає мовою співрозмовника', 'Sufler розуміє 25 європейських мов.'],
+    safe: ['Дзвінки лишаються у вас', 'Щоб відповісти, нейромережа отримує текст розмови, файли цього чату і, якщо ви це ввімкнули, знімок екрана. Усе йде напряму, з вашим власним ключем.'],
+    here: 'Ваш комп’ютер', list: ['Звук', 'Чати', 'Файли', 'Розмови'], text: 'текст, файли', link: 'Політика приватності (англійською)',
     alt: 'Вікно Sufler: чат для співбесіди бекенд-розробника з чотирма PDF-файлами', zoom: 'Відкрити зображення повністю'
   },
+  cap: { idle: 'Суфлер готовий', listening: 'Слухаю співрозмовника', thinking: 'Добираю відповідь', look: 'Екран', end: 'Завершити' },
+  call: { host: 'Інтерв’юер', client: 'Клієнтка', supplier: 'Покупець', you: 'Ви', tools: ['Звук', 'Відео', 'Учасники', 'Чат', 'Екран'], leave: 'Вийти' },
   get: {
     h: 'Завантажити Sufler', free: 'Безкоштовно', price: '0 ₴',
     freeList: ['Без банківської картки', 'Без пробного періоду', 'Усі функції відкриті', 'Без реклами'],
@@ -213,58 +182,42 @@ const ru = {
   langName: 'Русский',
   title: 'Sufler: бесплатный AI-суфлёр для собеседований и деловых звонков',
   desc: 'Sufler слушает ваш звонок в Zoom, Google Meet или Teams и показывает короткий готовый ответ под веб-камерой, с опорой на ваши материалы. Бесплатно для Windows и Mac.',
-  nav: { how: 'Как это работает', app: 'Преимущества', get: 'Скачать бесплатно', privacy: 'Приватность', support: 'Поддержка', lang: 'Язык', skip: 'К скачиванию' },
+  nav: { how: 'Что он умеет', app: 'Стоит знать', get: 'Скачать бесплатно', privacy: 'Приватность', support: 'Поддержка', lang: 'Язык', skip: 'К скачиванию' },
   hero: {
     h: 'Ответ прямо под камерой',
-    p: 'Sufler — программа для компьютера, которая слушает ваш видеозвонок, понимает вопрос и показывает короткий ответ там, куда вы и так смотрите. Вы говорите его своими словами.',
-    win: 'Скачать бесплатно', mac: 'Скачать бесплатно для Mac', phone: 'Что именно я скачиваю', see: 'Как это работает',
-    free: 'Программа полностью бесплатная', free2: 'Без карты, без пробного периода, все функции открыты.',
+    p: 'Sufler слушает ваш видеозвонок и показывает короткий готовый ответ именно там, куда вы смотрите.',
+    win: 'Скачать бесплатно', mac: 'Скачать бесплатно для Mac', phone: 'Что именно я скачиваю',
+    free: 'Бесплатно:', free2: 'без карты, пробного периода и рекламы.',
     note: 'Ранняя версия {winVer}. Windows 10/11 и macOS 13+.'
   },
-  beats: [
-    { h: 'Вас спрашивают, он ищет в ваших материалах', p: 'Sufler слышит вопрос в Zoom, Google Meet, Teams или любом другом звонке и ищет в том, что вы добавили заранее: резюме, прайс, договор, презентация, фото заметок. Ничего не добавили? Ответит из общих знаний нейросети.' },
-    { h: 'Вы читаете ответ', p: 'Через пару секунд одно-два предложения появляются прямо под веб-камерой. Взгляд остаётся на собеседнике.' }
+  steps: [
+    { h: 'Слышит вопрос', p: 'Zoom, Google Meet, Teams или любой другой звонок. Звук распознаётся на вашем компьютере.' },
+    { h: 'Ищет в ваших файлах', p: 'Прайс, договор, резюме, презентация, фото заметок. Нет файлов — отвечает из общих знаний.' },
+    { h: 'Показывает ответ', p: 'Одно-два предложения у камеры. Взгляд остаётся на собеседнике, руки — на столе.' },
+    { h: 'Видит ваш экран', p: 'Включите это в чате, и он будет отвечать по тому, что на экране, и обводить нужное место.' },
+    { h: 'Невидим для других', p: 'Капсулы нет в показе экрана, в записи и на снимках. Камера, направленная на экран, её увидит.' }
   ],
-  cap: { idle: 'Суфлёр готов', listening: 'Слушаю собеседника', thinking: 'Подбираю ответ', end: 'Закончить' },
-  call: { host: 'Интервьюер', client: 'Клиент', supplier: 'Покупатель', you: 'Вы', tools: ['Звук', 'Видео', 'Участники', 'Чат', 'Экран'], leave: 'Выйти' },
-  docs: ['Резюме', 'Вакансия', 'Прайс', 'Презентация', 'Заметки'],
-  demo: {
-    h: 'Выберите звонок и посмотрите, как он отвечает',
-    p: 'Это примеры разговоров. Капсула выглядит и ведёт себя так же, как настоящая.',
-    replay: 'Ещё раз', from: 'Отвечает по',
-    items: [
-      { t: 'Собеседование', d: 'Точные ответы на технические и личные вопросы', who: 'host', files: ['Резюме.pdf', 'Заметки PostgreSQL.docx'],
-        q: 'Как индекс ускоряет запрос в PostgreSQL?',
-        a: 'B-tree индекс хранит ключи упорядоченными, поэтому строка находится за логарифмическое время без просмотра всей таблицы. Цена — более медленная запись и место на диске.' },
-      { t: 'Переговоры', d: 'Цены и условия из ваших документов', who: 'supplier', files: ['Прайс 2027.xlsx', 'Договор.pdf'],
-        q: 'Какую скидку вы дадите на заказ от 500 штук?',
-        a: 'От 500 штук цена ниже на 12%, а доставка за наш счёт. Зафиксируем её до конца марта, если подпишем договор в этом месяце.' },
-      { t: 'Звонок с клиентом', d: 'Сроки и решения без «я уточню»', who: 'client', files: ['План проекта.pptx', 'Заметки встречи.pdf'],
-        q: 'Когда новый сайт будет готов к запуску?',
-        a: 'Запускаемся 14 апреля. Дизайн утверждён, каталог будет готов до конца февраля, а март оставляем на оплату и тестирование.' }
-    ]
+  story: {
+    label: 'Пример звонка: покупатель спрашивает о скидке, Sufler находит её в прайсе и показывает ответ под камерой',
+    pause: 'Пауза', play: 'Дальше', mine: 'Ваш экран', theirs: 'Что видят они',
+    ask: 'Какая у нас будет скидка на 500 штук?',
+    say: 'От 500 штук цена ниже на 12%, а доставка за наш счёт. Эту цену держим до конца марта.',
+    ask2: 'В каком квартале рост самый большой?',
+    say2: 'В четвёртом: 285 против 190 в третьем, то есть плюс 50%.',
+    slide: 'Продажи', q: 'кв.', docs: ['Договор', 'Прайс', 'Презентация'], cols: ['Количество', 'Скидка']
   },
-  adv: {
-    h: 'Чем он помогает на звонке',
-    facts: [
-      ['Руки лежат на столе', 'Включите его перед звонком. Он сам отличает вопрос от болтовни, нажимать ничего не нужно.'],
-      ['Отвечает и без материалов', 'Добавьте PDF, Word, Excel, PowerPoint или фото, даже целые книги, и он будет опираться на них. Нет материалов — ответит из общих знаний нейросети, а с Claude может ещё и поискать в интернете.'],
-      ['Говорит на вашем языке', 'Понимает 25 европейских языков и отвечает обычно на языке собеседника.'],
-      ['Звук не покидает компьютер', 'Чаты, файлы и тексты разговоров тоже хранятся у вас. Чтобы получить ответ, текст разговора и материалы этого чата уходят в Google Gemini или Anthropic Claude, с вашим ключом.']
-    ],
-    chat: ['Легко нашли ссылку?', 'Какая скидка от 500 штук?', 'Я себе кофе налью'],
-    link: 'Политика приватности (на английском)'
-  },
-  share: {
-    h: 'Вы видите капсулу. Они — нет.',
-    p: 'Капсула и окно Sufler не попадают ни в показ экрана, ни в запись, ни на снимки. Телефон или камера, направленные на ваш экран, их увидят.',
-    you: 'Ваш экран', they: 'Что видят они', drag: 'Потяните, чтобы сравнить', slide: 'Продажи по кварталам'
-  },
-  app: {
-    h: 'Отдельный чат для каждого разговора',
-    p: 'Опишите, с кем говорите, и перетащите файлы. В следующий раз просто откройте чат и включите суфлёра. Текст каждого звонка тоже остаётся здесь.',
+  more: {
+    h: 'Включите перед звонком. Это всё.',
+    chat: ['Отдельный чат для каждого разговора', 'Опишите, с кем говорите, и перетащите файлы, даже целые книги. Текст каждого звонка тоже остаётся здесь.'],
+    hands: ['Отличает вопрос от болтовни', 'Во время звонка нажимать ничего не нужно.'],
+    talk: ['Легко нашли ссылку?', 'Когда сможете начать?', 'Я себе кофе налью', 'Как вы держите сроки?'],
+    tongue: ['Отвечает на языке собеседника', 'Sufler понимает 25 европейских языков.'],
+    safe: ['Звонки остаются у вас', 'Чтобы ответить, нейросеть получает текст разговора, файлы этого чата и, если вы это включили, снимок экрана. Всё идёт напрямую, с вашим собственным ключом.'],
+    here: 'Ваш компьютер', list: ['Звук', 'Чаты', 'Файлы', 'Разговоры'], text: 'текст, файлы', link: 'Политика приватности (на английском)',
     alt: 'Окно Sufler: чат для собеседования бэкенд-разработчика с четырьмя PDF-файлами', zoom: 'Открыть картинку целиком'
   },
+  cap: { idle: 'Суфлёр готов', listening: 'Слушаю собеседника', thinking: 'Подбираю ответ', look: 'Экран', end: 'Закончить' },
+  call: { host: 'Интервьюер', client: 'Клиент', supplier: 'Покупатель', you: 'Вы', tools: ['Звук', 'Видео', 'Участники', 'Чат', 'Экран'], leave: 'Выйти' },
   get: {
     h: 'Скачать Sufler', free: 'Бесплатно', price: '$0',
     freeList: ['Без банковской карты', 'Без пробного периода', 'Все функции открыты', 'Без рекламы'],

@@ -24,12 +24,7 @@ const I = {
   down: icon('M12 4v11m-5-5 5 5 5-5M5 20h14'),
   win: '<svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>',
   mac: icon('M5 5h14v10H5zM3 19h18M9 15v4M15 15v4'),
-  arrow: icon('M12 5v14m-6-6 6 6 6-6'),
-  replay: icon('M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4'),
-  tick: icon('M5 12.5l4.5 4.5L19 7.5'),
-  chat: icon('M4 5h16v11H10l-5 4v-4H4z'),
-  lock: icon('M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'),
-  file: icon('M6 3h8l4 4v14H6zM14 3v4h4')
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M9 6v12M15 6v12"/><path class="p2" d="M8 5.5v13l10-6.5z"/></svg>'
 }
 const logo = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2"><ellipse cx="32" cy="32" rx="26" ry="10.5" transform="rotate(45 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10.5" transform="rotate(-45 32 32)"/></g><rect x="26" y="28.5" width="12" height="7" rx="3.5" fill="currentColor"/></svg>'
 
@@ -50,7 +45,7 @@ ${alt ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}/${
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b080e">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="${root}icon.svg">
 ${entry.css.map((f) => `<link rel="stylesheet" href="${root}${f}">`).join('\n')}`
 }
@@ -65,18 +60,17 @@ function page(lang) {
   const vars = { winVer: files.win.version, winSize: files.win.mb, macSize: macs.length ? Math.max(...macs.map((m) => m.mb)) : '' }
   const f = (s) => esc(s).replace(/\{(\w+)\}/g, (m, k) => (k === 'gemini' ? '<a href="https://aistudio.google.com/apikey">Google AI Studio</a>' : (vars[k] ?? m)))
   const one = (file, key, name, req, ic) =>
-    file ? `<a class="file" data-os="${key}" href="${file.url}"><span class="tag">${t.get.forYou}</span>${ic}<b>${name}</b><span>${req}</span><small>${t.get.free} · ${esc(t.get.size.replace('{n}', file.mb))} · ${esc(t.get.ver.replace('{v}', file.version).replace('{date}', date(file.date)))}</small><i>${I.down}</i></a>` : ''
+    file ? `<a class="file" data-os="${key}" href="${file.url}">${ic}<span><b>${name}</b><em class="tag">${t.get.forYou}</em></span><span>${req}</span><small>${t.get.free} · ${esc(t.get.size.replace('{n}', file.mb))} · ${esc(t.get.ver.replace('{v}', file.version).replace('{date}', date(file.date)))}</small><i>${I.down}</i></a>` : ''
   // Вход через Google появился в 0.1.3: пока выложена 0.1.2, о нём молчим.
   const what = [...t.get.what, ...(atLeast(files.win.version, '0.1.3') ? [t.get.signin] : [])]
   // Удаление аккаунта из программы есть с 0.1.4
   const faq = [...t.faq.items, ...(atLeast(files.win.version, '0.1.4') ? [t.faq.del] : [])]
   const steps = (list) => list.map(([h, p]) => `<li><h4>${f(h)}</h4><p>${f(p)}</p></li>`).join('')
-  const data = { cap: t.cap, call: t.call, docs: t.docs, items: t.demo.items, copied: t.get.copied, hero: { win: t.hero.win, mac: t.hero.mac, phone: t.hero.phone } }
-  const hi = ['Hello', 'Вітаю', 'Hola', 'Bonjour', 'Cześć', 'Hallo', 'Ciao', 'Olá', 'Ahoj', 'Hej', 'Salut', 'Szia', 'Hoi', 'Tere', 'Bok']
-  const belt = (l) => `<div class="belt"><p>${[...l, ...l, ...l, ...l].map((w) => `<span>${w}</span>`).join('')}</p></div>`
-  /** Плитка преимущества: n — строка в t.adv.facts, pic — картинка к ней */
-  const tile = (n, cls, pic, more = '') => `<article class="tile ${cls}"><div class="pic" aria-hidden="true">${pic}</div><div class="say"><h3>${f(t.adv.facts[n][0])}</h3><p>${f(t.adv.facts[n][1])}${more}</p></div></article>`
-  const isl = (n) => `<div class="isl" data-mode="answer"><div class="isl-in"><p class="isl-q">${esc(t.demo.items[n].q)}</p><p class="isl-a">${esc(t.demo.items[n].a)}</p></div></div>`
+  const data = { cap: t.cap, call: t.call, story: t.story, copied: t.get.copied, hero: { win: t.hero.win, mac: t.hero.mac, phone: t.hero.phone } }
+  const hi = [['uk', 'Вітаю'], ['en', 'Hello'], ['de', 'Hallo'], ['es', 'Hola'], ['fr', 'Bonjour'], ['pl', 'Cześć'], ['it', 'Ciao'], ['pt', 'Olá']]
+  /** Преимущество: серая панель с живой картинкой, под ней подпись */
+  const card = (cls, pic, [h, p], more = '') => `<article class="card ${cls}"><div class="pic">${pic}</div><h3>${f(h)}</h3><p>${f(p)}${more}</p></article>`
+  const m = t.more
 
   return `${head(lang, { title: t.title, desc: t.desc, path: lang === 'en' ? '' : lang + '/', root })}
 <script>document.documentElement.classList.add('js')</script>
@@ -91,57 +85,36 @@ function page(lang) {
   <a class="btn small" href="#download">${t.nav.get}</a>
 </header>
 <main>
-<section class="story">
-  <div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="${root}img/stage-tall.webp"><img src="${root}img/stage.webp" alt=""></picture><canvas></canvas></div>
-  <div class="beat hero"><div>
+<section class="hero">
+  <div class="intro">
     <h1>${f(t.hero.h)}</h1>
-    <p>${f(t.hero.p)}</p>
-    <div class="row"><a class="btn" data-get href="${files.win.url}">${I.down}<span>${t.hero.win}</span></a><a class="btn ghost" href="#how">${I.arrow}<span>${t.hero.see}</span></a></div>
-    <p class="free"><b>${f(t.hero.free)}</b> ${f(t.hero.free2)}</p>
-    <small>${f(t.hero.note)}</small>
-  </div></div>
-  ${t.beats.map((b, i) => `<div class="beat b${i + 2}" data-at="${i + 2}"${i === 0 ? ' id="how"' : ''}><div><h2>${f(b.h)}</h2><p>${f(b.p)}</p></div></div>`).join('\n  ')}
-</section>
-
-<section class="demo band" id="demo">
-  <div class="lead"><h2>${f(t.demo.h)}</h2><p>${f(t.demo.p)}</p></div>
-  <div class="demo-grid">
-    <div class="picks" role="tablist" aria-label="${f(t.demo.h)}">
-      ${t.demo.items.map((d, i) => `<button role="tab" id="pick${i}" aria-controls="demo-screen" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}><b>${f(d.t)}</b><span>${f(d.d)}</span><em>${t.demo.from}: ${d.files.map((x) => `<span>${I.file}${esc(x)}</span>`).join('')}</em></button>`).join('\n      ')}
+    <div>
+      <p>${f(t.hero.p)}</p>
+      <a class="btn" data-get href="${files.win.url}">${I.down}<span>${t.hero.win}</span></a>
+      <p class="free"><b>${f(t.hero.free)}</b> ${f(t.hero.free2)}</p>
     </div>
-    <div class="screen" id="demo-screen" role="tabpanel" aria-labelledby="pick0">
-      <i class="cam"></i><canvas width="1280" height="800" aria-hidden="true"></canvas>
-      ${isl(0)}
-      <button class="replay" type="button">${I.replay}<span>${t.demo.replay}</span></button>
-    </div>
+  </div>
+  <div class="film" id="how">
+    <div class="stage"><div role="img" aria-label="${f(t.story.label)}"><picture><source media="(max-width: 800px)" srcset="${root}img/stage-tall.webp"><img src="${root}img/stage.webp" alt=""></picture><canvas></canvas></div><button class="pause" type="button" aria-label="${t.story.pause}">${I.pause}</button></div>
+    <ol class="steps">
+      ${t.steps.map((s, i) => `<li${i ? '' : ' class="on"'}><button type="button" aria-label="${f(s.h)}"${i ? '' : ' aria-current="true"'}><i></i><span>${f(s.h)}</span></button><p><b>${f(s.h)}.</b> ${f(s.p)}</p></li>`).join('\n      ')}
+    </ol>
   </div>
 </section>
 
-<section class="adv band" id="app">
-  <h2>${f(t.adv.h)}</h2>
-  <div class="tiles">
-    <article class="tile big share">
-      <div class="split" style="--x:56%">
-        ${['they', 'you'].map((who) => `<div class="desk ${who}" aria-hidden="true"><div class="slide"><b>${t.share.slide}</b><div class="bars"><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:71%"></i><i style="--h:92%"></i></div></div>${who === 'you' ? isl(1) : ''}<span class="who">${t.share[who]}</span></div>`).join('')}
-        <div class="grip" aria-hidden="true"><i></i></div>
-        <input type="range" min="4" max="96" value="56" aria-label="${t.share.drag}">
-      </div>
-      <div class="say"><h3>${f(t.share.h)}</h3><p>${f(t.share.p)}</p></div>
-    </article>
-    ${tile(0, 'hands', `<div class="talk"><p>${esc(t.adv.chat[0])}</p><p class="ask">${esc(t.adv.chat[1])}</p><p>${esc(t.adv.chat[2])}</p></div>`)}
-    ${tile(2, 'tongue', belt(hi.slice(0, 5)) + belt(hi.slice(5, 10)) + belt(hi.slice(10)))}
-    <article class="tile big">
-      <a class="window" href="${root}img/app-${lang}.webp" title="${t.app.zoom}"><img src="${root}img/app-${lang}.webp" width="1680" height="1005" loading="lazy" alt="${esc(t.app.alt)}"></a>
-      <div class="say"><h3>${f(t.app.h)}</h3><p>${f(t.app.p)}</p></div>
-    </article>
-    ${tile(1, 'half files-in', `<div class="fan">${['PDF', 'DOCX', 'XLSX', 'PPTX', 'JPG'].map((x, n) => `<span style="--n:${n - 2}"><em>${x}</em><i></i><i></i><i></i></span>`).join('')}</div><div class="drop"><u></u><u></u><u></u></div>`)}
-    ${tile(3, 'half', `<div class="mine"><span class="wave">${'<b></b>'.repeat(7)}</span><span>${I.chat}</span><span>${I.file}</span><span>${I.lock}</span></div><div class="line"><i></i><i></i></div><div class="ai">AI</div>`, ` <a href="${root}privacy">${t.adv.link}</a>`)}
+<section class="more band" id="app">
+  <h2>${f(m.h)}</h2>
+  <div class="cards">
+    ${card('wide', `<a class="window" href="${root}img/window-${lang}.webp" title="${m.zoom}"><img src="${root}img/window-${lang}.webp" width="1680" height="1005" loading="lazy" alt="${esc(m.alt)}"></a>`, m.chat)}
+    ${card('', `<div class="talk" aria-hidden="true">${m.talk.map((x, i) => `<p${i % 2 ? ' class="ask"' : ''}><span>${esc(x)}</span></p>`).join('')}</div>`, m.hands)}
+    ${card('', `<div class="hi" aria-hidden="true">${hi.map(([l, w], i) => `<span lang="${l}" style="--i:${i}">${w}</span>`).join('')}</div>`, m.tongue)}
+    ${card('wide', `<div class="own" aria-hidden="true"><div><b>${m.here}</b><ul>${m.list.map((x) => `<li>${x}</li>`).join('')}</ul></div><u><i></i><em>${m.text}</em></u><div class="ai"><b>Gemini</b><b>Claude</b></div></div>`, m.safe, ` <a href="${root}privacy">${m.link}</a>`)}
   </div>
 </section>
 
 <section class="get band" id="download">
-  <div class="price"><h2>${f(t.get.h)}</h2><p><b>${t.get.price}</b><span>${t.get.free}</span></p><ul>${t.get.freeList.map((x) => `<li>${I.tick}${esc(x)}</li>`).join('')}</ul></div>
-  <p class="phone-note"><span>${f(t.get.phone)}</span><button class="btn ink" type="button" data-share>${t.get.send}</button></p>
+  <div class="price"><h2>${f(t.get.h)}</h2><p>${t.get.price}</p><ul>${t.get.freeList.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  <p class="phone-note"><span>${f(t.get.phone)}</span><button class="btn" type="button" data-share>${t.get.send}</button></p>
   <div class="files">
     ${one(files.win, 'win', t.get.win, t.get.winReq, I.win)}
     ${one(files.arm, 'arm', t.get.arm, t.get.macReq, I.mac)}
