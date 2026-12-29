@@ -11,12 +11,12 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { drawCall, wrap } from './call.js'
 import { DUR, PEAK, moment } from './script.js'
 
-const LIME = '#f2d24b'
-const GROUND = '#f1f1f3'
-const FONT = '"Onest Variable", "Segoe UI", system-ui, sans-serif'
+export const LIME = '#f2d24b'
+export const GROUND = '#f1f1f3'
+export const FONT = '"Onest Variable", "Segoe UI", system-ui, sans-serif'
 const { damp, lerp, clamp, smoothstep } = MathUtils
 
-function roundRect(w, h, r) {
+export function roundRect(w, h, r) {
   const s = new Shape(), x = -w / 2, y = -h / 2
   s.moveTo(x + r, y)
   s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0)
@@ -25,14 +25,14 @@ function roundRect(w, h, r) {
   s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5)
   return s
 }
-const slab = (w, h, d, r, b = 0.012) =>
+export const slab = (w, h, d, r, b = 0.012) =>
   new ExtrudeGeometry(roundRect(w - b * 2, h - b * 2, r), { depth: d - b * 2, bevelSize: b, bevelThickness: b, bevelSegments: 3, curveSegments: 10 }).translate(0, 0, b)
 
 /**
  * live — картинка меняется на ходу. Такой холст держим в памяти процессора и без
  * уменьшенных копий: иначе каждая перезаливка давала рывок до 80 мс.
  */
-function canvas(w, h, live) {
+export function canvas(w, h, live) {
   const c = document.createElement('canvas')
   c.width = w
   c.height = h
@@ -43,7 +43,7 @@ function canvas(w, h, live) {
 }
 
 /** Студийный свет для отражений: мягкие панели вместо файла HDR. */
-function studio(renderer) {
+export function studio(renderer) {
   const s = new Scene()
   s.background = new Color('#b9b9be')
   const panel = (power, w, h, x, y, z) => {
@@ -91,7 +91,7 @@ function keyboard() {
   return keys
 }
 
-function laptop(callTex) {
+export function laptop(callTex) {
   const root = new Group()
   const metal = new MeshPhysicalMaterial({ color: '#dcdde0', metalness: 0.35, roughness: 0.42 })
   const dark = new MeshStandardMaterial({ color: '#0b090e', metalness: 0.3, roughness: 0.55 })
@@ -458,6 +458,9 @@ export function createStage(el, { story, cap, call, still, onTick }) {
   const now = { n: 0, s: 0, intro: still ? 1 : 0, paused: false }
   let t = 0, lastCall = '', lastMark = -1, cut = true, visible = true, raf = 0, prev = 0, slow = 0, frames = 0
   const mouse = { x: 0, y: 0, gx: 0, gy: 0 }
+  // Ноутбук можно покрутить рукой, отпустил — возвращается. shut — насколько закрыта крышка
+  const hand = { yaw: 0, pitch: 0, held: false }
+  let shut = 0
 
   function frame(dt) {
     t += dt
@@ -474,13 +477,14 @@ export function createStage(el, { story, cap, call, still, onTick }) {
     const dist = Math.max(shot.h, shot.w / (W / H)) / k
     mouse.x = damp(mouse.x, mouse.gx, 3, dt)
     mouse.y = damp(mouse.y, mouse.gy, 3, dt)
-    const yaw = shot.yaw + mouse.x * 0.1 + Math.sin(t * 0.35) * 0.012
-    const pitch = shot.pitch + 0.02 - mouse.y * 0.05
+    if (!hand.held) { hand.yaw = damp(hand.yaw, 0, 2.6, dt); hand.pitch = damp(hand.pitch, 0, 2.6, dt) }
+    const yaw = shot.yaw + hand.yaw + mouse.x * 0.16 + Math.sin(t * 0.35) * 0.012
+    const pitch = clamp(shot.pitch + hand.pitch + 0.02 - mouse.y * 0.08, -0.02, 0.7)
     const goal = {
       x: shot.at[0] + Math.sin(yaw) * Math.cos(pitch) * dist, y: shot.at[1] + Math.sin(pitch) * dist, z: shot.at[2] + Math.cos(yaw) * Math.cos(pitch) * dist,
       tx: shot.at[0], ty: shot.at[1], tz: shot.at[2]
     }
-    for (const q in goal) cam[q] = cut ? goal[q] : damp(cam[q], goal[q], 3.6, dt)
+    for (const q in goal) cam[q] = cut ? goal[q] : damp(cam[q], goal[q], hand.held ? 14 : 3.6, dt)
     cut = false
     const pull = (1 - ease(now.intro)) * 1.6
     camera.position.set(cam.x, cam.y + pull * 0.5, cam.z + pull)
@@ -488,7 +492,10 @@ export function createStage(el, { story, cap, call, still, onTick }) {
     camera.aspect = W / H
     camera.updateProjectionMatrix()
 
-    pc.lid.rotation.x = lerp(1.5, -0.24, ease(now.intro))
+    // Уходим вниз по странице — ноутбук закрывается
+    const r = el.getBoundingClientRect()
+    shut = damp(shut, still ? 0 : clamp((-r.top / r.height - 0.3) / 0.5, 0, 1), 9, dt)
+    pc.lid.rotation.x = lerp(1.5, -0.24, ease(now.intro) * (1 - ease(shut)))
     pc.lid.updateWorldMatrix(true, false)
 
     // Экран звонка
@@ -586,6 +593,10 @@ export function createStage(el, { story, cap, call, still, onTick }) {
   const api = {
     now,
     get capsule() { return capsule.size },
+    get lid() { return pc.lid.rotation.x },
+    get yaw() { return hand.yaw },
+    turn(dx, dy) { hand.held = true; hand.yaw = clamp(hand.yaw - dx * 0.006, -1.15, 1.15); hand.pitch = clamp(hand.pitch + dy * 0.004, -0.2, 0.5) },
+    letGo() { hand.held = false },
     /** Включить сцену n. Без анимации показываем её главный миг. */
     show(n) { now.n = n; now.s = still ? PEAK[n] : 0; if (still) { cut = true; for (let i = 0; i < 4; i++) frame(0) } },
     pause(v) { now.paused = v },

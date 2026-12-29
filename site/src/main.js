@@ -76,7 +76,7 @@ async function film() {
   }
   let s = null
   steps.forEach((li, i) => $('button', li).addEventListener('click', () => { mark(i, still ? 1 : 0); s?.show(i) }))
-  const [{ createStage }] = await Promise.all([import('./scene.js'), document.fonts.load('500 20px "Onest Variable"', 'Aя'), document.fonts.load('600 20px "Onest Variable"', 'Aя')])
+  const [{ createStage }, { createViews, drag }] = await Promise.all([import('./scene.js'), import('./views.js'), document.fonts.load('500 20px "Onest Variable"', 'Aя'), document.fonts.load('600 20px "Onest Variable"', 'Aя')])
   try {
     s = createStage(cv, { ...D, still, onTick: still ? null : mark })
   } catch (e) {
@@ -87,7 +87,21 @@ async function film() {
   box.classList.add('live')
   cv.addEventListener('webglcontextlost', () => box.classList.remove('live'))
   if (location.hash === '#shot') window.__stage = s
-  if (still) return mark(2, 1)
+  if (still) mark(2, 1)
+  else drag(cv, (dx, dt, dy) => s.turn(dx, dy), s.letGo)
+  // Объёмные картинки ниже готовим, когда главная сцена уже пошла
+  const img = $('.window img')
+  img.loading = 'eager'
+  setTimeout(async () => {
+    try {
+      await img.decode()
+      const list = $$('[data-view]')
+      const v = createViews(list, { D: D.more, img, still })
+      for (const el of list) el.parentElement.classList.add('gl')
+      if (location.hash === '#shot') window.__views = v
+    } catch (e) { console.warn('Объёмные картинки недоступны', e) }
+  }, still ? 0 : 1900)
+  if (still) return
   pause.addEventListener('click', () => {
     const on = !s.now.paused
     s.pause(on)

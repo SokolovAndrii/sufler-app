@@ -66,10 +66,10 @@ function page(lang) {
   // Удаление аккаунта из программы есть с 0.1.4
   const faq = [...t.faq.items, ...(atLeast(files.win.version, '0.1.4') ? [t.faq.del] : [])]
   const steps = (list) => list.map(([h, p]) => `<li><h4>${f(h)}</h4><p>${f(p)}</p></li>`).join('')
-  const data = { cap: t.cap, call: t.call, story: t.story, copied: t.get.copied, hero: { win: t.hero.win, mac: t.hero.mac, phone: t.hero.phone } }
   const hi = [['uk', 'Вітаю'], ['en', 'Hello'], ['de', 'Hallo'], ['es', 'Hola'], ['fr', 'Bonjour'], ['pl', 'Cześć'], ['it', 'Ciao'], ['pt', 'Olá']]
+  const data = { cap: t.cap, call: t.call, story: t.story, more: { talk: t.more.talk, here: t.more.here, list: t.more.list, text: t.more.text, hi: hi.map((x) => x[1]) }, copied: t.get.copied, hero: { win: t.hero.win, mac: t.hero.mac, phone: t.hero.phone } }
   /** Преимущество: серая панель с живой картинкой, под ней подпись */
-  const card = (cls, pic, [h, p], more = '') => `<article class="card ${cls}"><div class="pic">${pic}</div><h3>${f(h)}</h3><p>${f(p)}${more}</p></article>`
+  const card = (view, cls, pic, [h, p], more = '') => `<article class="card ${cls}"><div class="pic">${pic}<canvas data-view="${view}" aria-hidden="true"></canvas></div><h3>${f(h)}</h3><p>${f(p)}${more}</p></article>`
   const m = t.more
 
   return `${head(lang, { title: t.title, desc: t.desc, path: lang === 'en' ? '' : lang + '/', root })}
@@ -105,15 +105,15 @@ function page(lang) {
 <section class="more band" id="app">
   <h2>${f(m.h)}</h2>
   <div class="cards">
-    ${card('wide', `<a class="window" href="${root}img/window-${lang}.webp" title="${m.zoom}"><img src="${root}img/window-${lang}.webp" width="1680" height="1005" loading="lazy" alt="${esc(m.alt)}"></a>`, m.chat)}
-    ${card('', `<div class="talk" aria-hidden="true">${m.talk.map((x, i) => `<p${i % 2 ? ' class="ask"' : ''}><span>${esc(x)}</span></p>`).join('')}</div>`, m.hands)}
-    ${card('', `<div class="hi" aria-hidden="true">${hi.map(([l, w], i) => `<span lang="${l}" style="--i:${i}">${w}</span>`).join('')}</div>`, m.tongue)}
-    ${card('wide', `<div class="own" aria-hidden="true"><div><b>${m.here}</b><ul>${m.list.map((x) => `<li>${x}</li>`).join('')}</ul></div><u><i></i><em>${m.text}</em></u><div class="ai"><b>Gemini</b><b>Claude</b></div></div>`, m.safe, ` <a href="${root}privacy">${m.link}</a>`)}
+    ${card('chat', 'wide', `<a class="window" href="${root}img/window-${lang}.webp" title="${m.zoom}"><img src="${root}img/window-${lang}.webp" width="1680" height="1005" loading="lazy" alt="${esc(m.alt)}"></a>`, m.chat)}
+    ${card('hands', '', `<div class="talk" aria-hidden="true">${m.talk.map((x, i) => `<p${i % 2 ? ' class="ask"' : ''}><span>${esc(x)}</span></p>`).join('')}</div>`, m.hands)}
+    ${card('tongue', '', `<div class="hi" aria-hidden="true">${hi.map(([l, w], i) => `<span lang="${l}" style="--i:${i}">${w}</span>`).join('')}</div>`, m.tongue)}
+    ${card('safe', 'wide', `<div class="own" aria-hidden="true"><div><b>${m.here}</b><ul>${m.list.map((x) => `<li>${x}</li>`).join('')}</ul></div><u><i></i><em>${m.text}</em></u><div class="ai"><b>Gemini</b><b>Claude</b></div></div>`, m.safe, ` <a href="${root}privacy">${m.link}</a>`)}
   </div>
 </section>
 
 <section class="get band" id="download">
-  <div class="price"><h2>${f(t.get.h)}</h2><p>${t.get.price}</p><ul>${t.get.freeList.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="price"><h2>${f(t.get.h)}</h2><p>${t.get.price}</p><div class="sign"><canvas data-view="sign" aria-hidden="true"></canvas></div><ul>${t.get.freeList.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
   <p class="phone-note"><span>${f(t.get.phone)}</span><button class="btn" type="button" data-share>${t.get.send}</button></p>
   <div class="files">
     ${one(files.win, 'win', t.get.win, t.get.winReq, I.win)}

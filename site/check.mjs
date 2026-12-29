@@ -74,6 +74,20 @@ const tests = {
     await p.click('.pause')
     await p.waitForTimeout(300)
     ok('windows: и пускает дальше', await p.evaluate(() => window.__stage.now.s) > at)
+    // Ноутбук крутится мышью и возвращается сам
+    const box = await p.locator('.stage canvas').boundingBox()
+    const mid = [box.x + box.width / 2, box.y + box.height / 2]
+    await p.mouse.move(...mid); await p.mouse.down(); await p.mouse.move(mid[0] - 150, mid[1], { steps: 5 })
+    const yaw = await p.evaluate(() => window.__stage.yaw)
+    await p.mouse.up(); await p.waitForTimeout(1600)
+    ok('windows: ноутбук крутится мышью и возвращается', yaw > 0.5 && Math.abs(await p.evaluate(() => window.__stage.yaw)) < 0.1, yaw.toFixed(2))
+    ok('windows: объёмные картинки готовы', await p.waitForFunction(() => window.__views?.views.length === 5 && document.querySelectorAll('.gl').length === 5, null, { timeout: 9000 }).then(() => true, () => false))
+    const was = await p.evaluate(() => window.__stage.lid)
+    await p.evaluate(() => { const r = document.querySelector('.stage').getBoundingClientRect(); scrollTo({ top: r.top + r.height * 0.8, behavior: 'instant' }) })
+    await p.waitForTimeout(900)
+    const lid = await p.evaluate(() => window.__stage.lid)
+    ok('windows: крышка закрывается при прокрутке', was < 0 && lid > 1, `${was.toFixed(2)} → ${lid.toFixed(2)}`)
+    await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
     await p.mouse.move(600, 400)
     await p.mouse.wheel(0, 800)
     await p.waitForTimeout(400)
@@ -81,6 +95,16 @@ const tests = {
     await p.locator('.talk').scrollIntoViewIfNeeded()
     await p.waitForTimeout(2300)
     ok('windows: вопросы отмечаются жёлтым', await p.evaluate(() => getComputedStyle(document.querySelector('.talk .ask span')).backgroundSize) === '100% 100%')
+    // Каждая картинка что-то показывает, а не пустой фон
+    for (const k of ['chat', 'hands', 'tongue', 'safe', 'sign']) {
+      await p.evaluate((q) => document.querySelector(`[data-view=${q}]`).scrollIntoView({ block: 'center', behavior: 'instant' }), k)
+      await p.waitForTimeout(1500)
+      const tones = await p.evaluate((q) => { const c = document.querySelector(`[data-view=${q}]`), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, s = new Set(); for (let i = 0; i < d.length; i += 404) s.add((d[i] >> 3) + '.' + (d[i + 2] >> 3)); return s.size }, k)
+      ok(`windows: картинка ${k} нарисована`, tones > 12, `оттенков ${tones}`)
+      await shot(p, 'view-' + k)
+    }
+    const fps3 = await p.evaluate(() => new Promise((r) => { let n = 0; const t = performance.now(); const f = () => { n++; const d = performance.now() - t; d > 1500 ? r(Math.round(n / d * 1000)) : requestAnimationFrame(f) }; f() }))
+    console.log(`     кадров в секунду у скачивания: ${fps3}`)
     // Кроме серого на странице один цвет, жёлтый
     const paint = await p.evaluate(() => [...new Set([...document.querySelectorAll('body *')].flatMap((e) => { const s = getComputedStyle(e); return [s.color, s.backgroundColor, s.borderTopColor] }))].filter((x) => { const m = x.match(/[\d.]+/g).map(Number); return m[3] !== 0 && Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2]) > 12 }))
     ok('windows: цвет один, жёлтый', paint.every((x) => x === 'rgb(242, 210, 75)'), paint.join())
@@ -130,6 +154,7 @@ const tests = {
   async plain() {
     const p = await open('без WebGL', '', { init: () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a) } } })
     await p.waitForTimeout(7000)
+    ok('без WebGL: видны плоские картинки', await p.locator('.gl').count() === 0 && await p.locator('.window img').evaluate((e) => getComputedStyle(e.parentElement).opacity) === '1')
     ok('без WebGL: вместо сцены снимок', await p.evaluate(() => getComputedStyle(document.querySelector('.stage img')).opacity) === '1')
     await p.done()
     const q = await open('без анимации', '', { reducedMotion: 'reduce' })
