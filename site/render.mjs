@@ -2,6 +2,7 @@
  * Собирает готовые страницы: /, /uk/, /ru/, /privacy. Текст лежит прямо в HTML,
  * поэтому сайт читается без скриптов, поисковиками и до загрузки 3D.
  */
+import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { LANGS, TEXT } from './content.mjs'
 import { atLeast, release } from './release.mjs'
@@ -31,12 +32,31 @@ const I = {
 const themeBtn = (t) => `<button class="theme" type="button" aria-label="${t.nav.theme}" title="${t.nav.theme}">${I.sun}${I.moon}</button>`
 const logo = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2"><ellipse cx="32" cy="32" rx="26" ry="10.5" transform="rotate(45 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10.5" transform="rotate(-45 32 32)"/></g><rect x="26" y="28.5" width="12" height="7" rx="3.5" fill="currentColor"/></svg>'
 
+/** Тема до первой отрисовки. Единственный скрипт прямо в странице, поэтому назван в CSP суммой. */
+const THEME = "(e=>{e.classList.add('js');try{if(localStorage.theme==='light'){e.dataset.theme='light';document.querySelector('[name=theme-color]').content='#ffffff'}}catch{}})(document.documentElement)"
+/**
+ * Что странице можно. Скрипты только свои: чужой, даже попав в HTML, не запустится и
+ * ничего никуда не отправит. GitHub Pages заголовков не даёт, поэтому правило в meta.
+ */
+const CSP = [
+  "default-src 'none'",
+  `script-src 'self' 'sha256-${createHash('sha256').update(THEME).digest('base64')}'`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'"
+].join('; ')
+
 function head(lang, { title, desc, path, root, alt = true }) {
   const url = `${SITE}/${path}`
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -49,7 +69,7 @@ ${alt ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}/${
 <meta property="og:image" content="${SITE}/img/og-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0c0e">
-<script>(e=>{e.classList.add('js');try{if(localStorage.theme==='light'){e.dataset.theme='light';document.querySelector('[name=theme-color]').content='#ffffff'}}catch{}})(document.documentElement)</script>
+<script>${THEME}</script>
 <link rel="icon" href="${root}icon.svg">
 ${entry.css.map((f) => `<link rel="stylesheet" href="${root}${f}">`).join('\n')}`
 }

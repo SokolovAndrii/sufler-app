@@ -25,6 +25,8 @@ async function open(name, path, { w = 1366, h = 768, os = 'win', locale = 'en-US
   const p = await c.newPage()
   const errors = []
   p.on('pageerror', (e) => errors.push(e.message))
+  // Правило CSP что-то не пустило: в странице этого не видно, только в консоли.
+  p.on('console', (m) => /Content Security Policy/i.test(m.text()) && errors.push(m.text()))
   p.on('response', (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`))
   if (init) await p.addInitScript(init)
   await p.goto(U + path)
