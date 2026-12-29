@@ -1,8 +1,16 @@
-/* Белый лист, чёрный текст, серые панели. Цвет один, жёлтый: он там, где работает Sufler. */
+/* Чёрный лист, белый текст, серые панели. Цвет один, жёлтый: он там, где работает Sufler.
+   Светлая тема включается кнопкой в шапке. Цвета 3D-сцен лежат в theme.js. */
 :root {
-  color-scheme: light;
-  --bg: #fff; --ink: #111113; --dim: #66666c; --line: #e4e4e8; --panel: #f1f1f3; --lime: #f2d24b;
+  color-scheme: dark;
+  --bg: #0c0c0e; --ink: #f4f4f5; --dim: #a2a2aa; --line: #2b2b30; --panel: #17171a;
+  --raise: #2b2b30; --hover: #d3d3d8; --under: #5d5d65; --mute: #77777f; --wire: #4b4b52;
+  --lime: #f2d24b; --on-lime: #111113;
   --gut: max(3.4vw, 18px);
+}
+[data-theme=light] {
+  color-scheme: light;
+  --bg: #fff; --ink: #111113; --dim: #66666c; --line: #e4e4e8; --panel: #f1f1f3;
+  --raise: #fff; --hover: #38383d; --under: #b4b4ba; --mute: #a0a0a7; --wire: #c9c9ce;
 }
 * { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
 html { scroll-padding-top: 76px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -11,7 +19,7 @@ h1, h2, h3 { font-weight: 560; line-height: 1.08; letter-spacing: -.035em; text-
 h2 { font-size: clamp(32px, 4.4vw, 64px); }
 h3 { font-size: clamp(21px, 1.8vw, 26px); letter-spacing: -.025em; line-height: 1.2; }
 p { text-wrap: pretty; }
-a { color: inherit; text-underline-offset: 3px; text-decoration-color: #b4b4ba; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--under); }
 a:hover { text-decoration-color: currentColor; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
 img { max-width: 100%; display: block; }
@@ -21,14 +29,14 @@ svg { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColo
 svg.fill { fill: currentColor; stroke: none; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
 .band { padding: clamp(72px, 8vw, 128px) var(--gut) 0; }
-.skip { position: fixed; z-index: 20; left: 12px; top: -80px; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: #fff; }
+.skip { position: fixed; z-index: 20; left: 12px; top: -80px; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: var(--bg); }
 .skip:focus { top: 12px; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 27px; background: var(--lime); color: var(--ink); font-weight: 600; text-decoration: none; transition: background .2s, transform .2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 27px; background: var(--lime); color: var(--on-lime); font-weight: 600; text-decoration: none; transition: background .2s, transform .2s; }
 .btn:hover { background: #f8df6d; }
 .btn:active { transform: scale(.98); }
-.btn.small { min-height: 42px; padding: 0 18px; font-size: 15px; background: var(--ink); color: #fff; }
-.btn.small:hover { background: #38383d; }
+.btn.small { min-height: 42px; padding: 0 18px; font-size: 15px; background: var(--ink); color: var(--bg); }
+.btn.small:hover { background: var(--hover); }
 
 /* ───── шапка ───── */
 .top { position: sticky; z-index: 10; top: 0; display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); min-height: 64px; padding: 8px var(--gut); background: var(--bg); }
@@ -41,6 +49,11 @@ svg.fill { fill: currentColor; stroke: none; }
 .langs a { display: grid; place-items: center; min-width: 36px; height: 44px; color: var(--dim); text-decoration: none; }
 .langs a:hover, .langs [aria-current] { color: var(--ink); }
 .langs [aria-current] { font-weight: 650; }
+.theme { display: none; place-items: center; width: 44px; height: 44px; margin: 0 -8px; border-radius: 22px; color: var(--dim); }
+.js .theme { display: grid; }
+.theme:hover { color: var(--ink); }
+.theme .moon, [data-theme=light] .theme .sun, .for-light, [data-theme=light] .for-dark { display: none; }
+[data-theme=light] .theme .moon, [data-theme=light] .for-light { display: block; }
 
 /* ───── первый экран: заголовок и фильм ───── */
 .hero { display: flex; flex-direction: column; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); padding: clamp(10px, 2.4vh, 32px) var(--gut) 20px; }
@@ -57,9 +70,9 @@ svg.fill { fill: currentColor; stroke: none; }
 .js .stage img { opacity: 0; animation: late .6s 6s forwards; }
 .stage.live img { display: none; }
 @keyframes late { to { opacity: 1; } }
-.pause { display: none; position: absolute; right: 14px; bottom: 14px; place-items: center; width: 44px; height: 44px; border-radius: 22px; background: #fff; }
+.pause { display: none; position: absolute; right: 14px; bottom: 14px; place-items: center; width: 44px; height: 44px; border-radius: 22px; background: var(--raise); }
 .live .pause { display: grid; }
-.pause:hover { background: var(--ink); color: #fff; }
+.pause:hover { background: var(--ink); color: var(--bg); }
 .pause .p2, .pause.off .p1 { display: none; }
 .pause.off .p2 { display: block; fill: currentColor; }
 /* Пять функций: названия в ряд, под ними пояснение к той, что сейчас идёт */
@@ -86,8 +99,11 @@ svg.fill { fill: currentColor; stroke: none; }
 .window img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--line), 0 24px 60px -20px rgba(17, 17, 19, .22); }
 .js .window img { transform: translateY(40px); transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
 .see .window img { transform: none; }
-.talk { display: grid; gap: clamp(12px, 1.5vw, 22px); padding: 0 clamp(24px, 3vw, 48px); font-size: clamp(20px, 1.95vw, 30px); font-weight: 540; line-height: 1.25; letter-spacing: -.025em; color: #a0a0a7; }
-.talk .ask { color: var(--ink); }
+.talk { display: grid; gap: clamp(12px, 1.5vw, 22px); padding: 0 clamp(24px, 3vw, 48px); font-size: clamp(20px, 1.95vw, 30px); font-weight: 540; line-height: 1.25; letter-spacing: -.025em; color: var(--mute); }
+.talk .ask { color: var(--on-lime); }
+.js .talk .ask { color: var(--ink); transition: color .5s .6s; }
+.js .talk .ask:last-child { transition-delay: 1.4s; }
+.js .see .talk .ask { color: var(--on-lime); }
 .talk .ask span { padding: .08em .3em .12em; margin-left: -.3em; border-radius: .3em; background: linear-gradient(var(--lime) 0 0) 0 / 100% 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .js .talk .ask span { background-size: 0 100%; transition: background-size .7s .5s cubic-bezier(.5, 0, .2, 1); }
 .js .talk .ask:last-child span { transition-delay: 1.3s; }
@@ -96,15 +112,15 @@ svg.fill { fill: currentColor; stroke: none; }
 .hi span { grid-area: 1 / 1; opacity: 0; animation: word 14.4s calc(var(--i) * 1.8s) infinite; }
 @keyframes word { 0% { opacity: 0; transform: translateY(.22em); } 2.4%, 10.6% { opacity: 1; transform: none; } 12.8%, 100% { opacity: 0; transform: translateY(-.16em); } }
 .own { display: grid; grid-template-columns: minmax(0, 300px) minmax(60px, 1fr) auto; align-items: center; padding: 0 clamp(24px, 4vw, 64px); }
-.own > div:first-child { padding: clamp(18px, 2vw, 30px); border-radius: 20px; background: #fff; }
+.own > div:first-child { padding: clamp(18px, 2vw, 30px); border-radius: 20px; background: var(--raise); }
 .own b { font-weight: 600; font-size: clamp(17px, 1.5vw, 22px); letter-spacing: -.02em; }
-.own li { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--dim); }
-.own u { position: relative; height: 2px; text-decoration: none; background: #c9c9ce; }
+.own li { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--wire); color: var(--dim); }
+.own u { position: relative; height: 2px; text-decoration: none; background: var(--wire); }
 .own u i { position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 6px; background: var(--lime); box-shadow: 0 0 0 1.5px var(--ink); animation: go 2.6s cubic-bezier(.6, 0, .3, 1) infinite; }
 .own u em { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 15px; color: var(--dim); }
 @keyframes go { to { left: calc(100% - 12px); } }
 .ai { display: grid; gap: 10px; }
-.ai b { padding: 14px 22px; border: 1.5px solid #c9c9ce; border-radius: 16px; text-align: center; }
+.ai b { padding: 14px 22px; border: 1.5px solid var(--wire); border-radius: 16px; text-align: center; }
 
 /* Объёмная версия картинки ложится поверх плоской */
 .pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .5s; }
@@ -127,10 +143,10 @@ svg.fill { fill: currentColor; stroke: none; }
 .file b { font-size: clamp(20px, 1.8vw, 26px); font-weight: 560; letter-spacing: -.025em; line-height: 1.2; }
 .file span:not(:first-of-type), .file small { font-size: 16px; color: var(--dim); }
 .file i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 24px; background: var(--panel); transition: background .2s; }
-.file:hover i { background: var(--lime); }
+.file:hover i { background: var(--lime); color: var(--on-lime); }
 .file .tag { display: none; font-size: 15px; color: var(--dim); }
 .file.mine .tag { display: block; }
-.file.mine i { background: var(--lime); }
+.file.mine i { background: var(--lime); color: var(--on-lime); }
 .aside { max-width: 78ch; margin-top: 20px; font-size: 16px; color: var(--dim); }
 .phone-note { display: none; }
 [data-os=win] .mac-note, [data-os=phone] .mac-note { display: none; }
@@ -142,7 +158,7 @@ dd { margin-top: 4px; color: var(--dim); }
 .what div { padding: 0 0 20px; }
 .tabs { display: inline-flex; padding: 4px; border-radius: 24px; background: var(--panel); }
 .tabs button { min-height: 40px; padding: 0 18px; border-radius: 20px; font-weight: 560; }
-.tabs [aria-selected=true] { background: #fff; }
+.tabs [aria-selected=true] { background: var(--raise); }
 .first ol { counter-reset: s; margin-top: 22px; }
 .first ol.off { display: none; }
 .first li { position: relative; counter-increment: s; padding: 0 0 22px 36px; }

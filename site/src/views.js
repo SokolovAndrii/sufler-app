@@ -6,7 +6,8 @@ import {
   MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Scene, ShadowMaterial,
   ShapeGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector3, WebGLRenderer
 } from 'three'
-import { FONT, GROUND, LIME, canvas, laptop, roundRect, slab, studio } from './scene.js'
+import { FONT, LIME, canvas, laptop, roundRect, slab, studio } from './scene.js'
+import { P, backdrop, readTheme } from './theme.js'
 
 const { damp, lerp, clamp } = MathUtils
 const ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x) }
@@ -14,8 +15,8 @@ const span = (s, a, b) => ease((s - a) / (b - a))
 const back = (x) => { x = clamp(x, 0, 1) - 1; return 1 + 2.1 * x ** 3 + 1.1 * x ** 2 }
 // Немного собственного света: иначе белое выходит серым, а жёлтое горчичным
 const glow = (color, k = 0.3, more = {}) => new MeshStandardMaterial({ color, roughness: 0.5, emissive: color, emissiveIntensity: k, ...more })
-const white = () => glow('#ffffff', 0.28)
-const black = () => new MeshPhysicalMaterial({ color: '#0c0c0e', roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.12 })
+const pale = () => glow(P.plate, P.plateGlow)
+const gloss = (color) => new MeshPhysicalMaterial({ color, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.12 })
 
 function solid(parent, geo, mat) {
   const m = new Mesh(geo, mat)
@@ -24,7 +25,7 @@ function solid(parent, geo, mat) {
   return m
 }
 /** Плашка с надписью: толщина настоящая, текст лежит на лицевой стороне. */
-function plate(parent, text, { size = 0.2, w, h, d = 0.12, r, pad = 0.2, color = '#111113', weight = 560, mat = white() }) {
+function plate(parent, text, { size = 0.2, w, h, d = 0.12, r, pad = 0.2, color = P.ink, weight = 560, mat = pale() }) {
   const PX = 300
   const probe = document.createElement('canvas').getContext('2d')
   probe.font = `${weight} ${size * PX}px ${FONT}`
@@ -49,10 +50,10 @@ function plate(parent, text, { size = 0.2, w, h, d = 0.12, r, pad = 0.2, color =
 /** Свет и пол. floor — высота, на которую ложится тень. */
 function room(env, ground, floor, size = 3.4) {
   const scene = new Scene()
-  scene.background = new Color(ground)
+  scene.background = ground
   scene.environment = env
-  scene.environmentIntensity = 0.75
-  const sun = new DirectionalLight('#ffffff', 1.5)
+  scene.environmentIntensity = P.env
+  const sun = new DirectionalLight('#ffffff', P.sun)
   sun.position.set(-3, 6, 5)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 1, far: 16 })
@@ -62,7 +63,7 @@ function room(env, ground, floor, size = 3.4) {
   sun.shadow.normalBias = 0.02
   scene.add(sun)
   if (floor !== undefined) {
-    const f = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: 0.1 }))
+    const f = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: P.shadow }))
     f.rotation.x = -Math.PI / 2
     f.position.y = floor
     f.receiveShadow = true
@@ -72,7 +73,7 @@ function room(env, ground, floor, size = 3.4) {
 }
 /** Стена позади: на неё падает тень, и видно, что предмет висит в воздухе. */
 function wall(scene, z) {
-  const m = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: 0.11 }))
+  const m = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: P.wallShadow }))
   m.position.z = z
   m.receiveShadow = true
   scene.add(m)
@@ -81,7 +82,7 @@ function wall(scene, z) {
 /* ───── 1. Чат: окно программы слоями, в него влетают файлы ───── */
 
 function chat({ env, img }) {
-  const scene = room(env, GROUND)
+  const scene = room(env, backdrop())
   wall(scene, -0.6)
   const all = new Group()
   scene.add(all)
@@ -93,7 +94,7 @@ function chat({ env, img }) {
   const bare = canvas(IW, IH)
   bare.t.anisotropy = 8
   bare.g.drawImage(img, 0, 0, IW, IH)
-  bare.g.fillStyle = '#e3e3e6'
+  bare.g.fillStyle = P.hole
   const hole = (x, y, w, h, r) => { bare.g.beginPath(); bare.g.roundRect(x, y, w, h, r); bare.g.fill() }
   // Кусок снимка с настоящей толщиной: x, y, ширина и высота в точках снимка
   const cut = (x, y, w, h, r, d, map = tex) => {
@@ -101,7 +102,7 @@ function chat({ env, img }) {
     const g = new Group()
     g.position.set((x + w / 2 - IW / 2) * K, (IH / 2 - y - h / 2) * K, map === tex ? 0 : -d)
     all.add(g)
-    solid(g, slab(w * K, h * K, d, r * K, 0.006), white())
+    solid(g, slab(w * K, h * K, d, r * K, 0.006), pale())
     const geo = new ShapeGeometry(roundRect(w * K - 0.004, h * K - 0.004, r * K), 10)
     const p = geo.attributes.position, uv = geo.attributes.uv
     for (let i = 0; i < p.count; i++) uv.setXY(i, (x + w / 2 + p.getX(i) / K) / IW, 1 - (y + h / 2 - p.getY(i) / K) / IH)
@@ -114,6 +115,8 @@ function chat({ env, img }) {
   const side = cut(14, 344, 354, 84, 16, 0.03)
   const drop = cut(462, 338, 1126, 158, 26, 0.03)
   const bx = document.documentElement.lang === 'en' ? 1356 : document.documentElement.lang === 'uk' ? 1299 : 1302
+  // Вокруг кнопки на тёмном снимке жёлтый отсвет: стираем и его
+  if (P.dark) { bare.g.shadowColor = P.hole; bare.g.shadowBlur = 26; hole(bx - 10, 78, 1607 - bx, 90, 24) }
   const turn = cut(bx, 88, 1587 - bx, 62, 16, 0.05)
   const files = ['PDF', 'DOCX', 'XLSX'].map((x) => plate(all, x, { size: 0.17, w: 0.62, h: 0.78, d: 0.05, r: 0.07, weight: 640 }))
   const START = [[1.72, -0.42, 0.8], [1.02, -0.86, 1.05], [1.9, 0.42, 0.55]]
@@ -139,11 +142,11 @@ function chat({ env, img }) {
 /* ───── 2. Болтовня остаётся позади, вопросы выходят вперёд ───── */
 
 function hands({ env, D }) {
-  const scene = room(env, GROUND)
+  const scene = room(env, backdrop())
   wall(scene, -0.95)
   const say = D.talk.map((x) => plate(scene, x, { size: 0.21, pad: 0.26 }))
   const max = Math.max(...say.map((p) => p.w))
-  const lime = new Color(LIME), pale = new Color('#ffffff'), ink = new Color('#111113'), dim = new Color('#a5a5ac')
+  const lime = new Color(LIME), body = new Color(P.plate), ink = new Color(P.ink), dim = new Color(P.dim), onLime = new Color('#111113')
   return {
     scene, h: 3, w: max + 1, at: [0, -0.02, 0], yaw: 0.34, pitch: 0.08, peak: 6,
     update(t) {
@@ -153,12 +156,13 @@ function hands({ env, D }) {
         const come = back((s - 0.1 - i * 0.55) / 0.75) * (1 - span(s, 8.4, 8.9))
         const hit = ask ? span(s, 2.6 + i * 0.35, 3.3 + i * 0.35) : 0
         const calm = ask ? 0 : span(s, 2.4, 3.3)
-        p.position.set((ask ? max - p.w : p.w - max) / 2 * 0.9, 0.9 - i * 0.6 + Math.sin(t * 1.1 + i) * 0.018, hit * 0.5 - calm * 0.4 - (1 - come) * 1.5)
+        p.position.set((ask ? max - p.w : p.w - max) / 2 * 0.9, 0.9 - i * 0.6 + Math.sin(t * 1.1 + i) * 0.018, hit * 0.5 - calm * 0.4 - (1 - come) * 0.7)
         p.rotation.y = (1 - come) * -0.9
         p.scale.setScalar(Math.max(0.001, come))
-        p.body.color.lerpColors(pale, lime, hit)
+        p.body.color.lerpColors(body, lime, hit)
         p.body.emissive.copy(p.body.color)
-        p.ink.lerpColors(ink, dim, calm)
+        p.body.emissiveIntensity = lerp(P.plateGlow, 0.42, hit)
+        p.ink.lerpColors(ink, ask ? onLime : dim, ask ? Math.min(1, hit * 2.5) : calm)
       })
     }
   }
@@ -167,7 +171,7 @@ function hands({ env, D }) {
 /* ───── 3. Барабан с приветствиями ───── */
 
 function tongue({ env, D }) {
-  const scene = room(env, GROUND)
+  const scene = room(env, backdrop())
   const drum = new Group()
   scene.add(drum)
   const N = D.hi.length, H = 0.98, W = 3, R = H / 2 / Math.tan(Math.PI / N) + 0.05
@@ -179,14 +183,14 @@ function tongue({ env, D }) {
     p.position.z = R - 0.12
     return p
   })
-  const core = solid(drum, new CylinderGeometry(R * 0.86, R * 0.86, W * 0.98, 48), new MeshStandardMaterial({ color: '#c9c9ce', roughness: 0.6 }))
+  const core = solid(drum, new CylinderGeometry(R * 0.86, R * 0.86, W * 0.98, 48), new MeshStandardMaterial({ color: P.core, roughness: 0.6 }))
   core.rotation.z = Math.PI / 2
   for (const x of [-1, 1]) {
-    const cap = solid(drum, new CylinderGeometry(R * (x > 0 ? 0.98 : 0.8), R * (x > 0 ? 0.98 : 0.8), 0.08, 64), black())
+    const cap = solid(drum, new CylinderGeometry(R * (x > 0 ? 0.98 : 0.8), R * (x > 0 ? 0.98 : 0.8), 0.08, 64), gloss(P.cap))
     cap.rotation.z = Math.PI / 2
     cap.position.x = x * (W / 2 + 0.06)
   }
-  const ink = new Color('#111113'), dim = new Color('#b9b9bf')
+  const ink = new Color(P.ink), dim = new Color(P.faint)
   return {
     scene, h: 3.5, w: 4.7, at: [0.1, 0, 0], yaw: 0.42, pitch: 0.12, peak: 1,
     update(t) {
@@ -201,21 +205,21 @@ function tongue({ env, D }) {
 /* ───── 4. Что остаётся на компьютере и что уходит ───── */
 
 function safe({ env, D }) {
-  const scene = room(env, GROUND, -0.95, 4)
+  const scene = room(env, backdrop(), -0.95, 4)
   const s = canvas(1000, 625)
   s.t.anisotropy = 8
   const g = s.g
-  g.fillStyle = '#fff'
+  g.fillStyle = P.screen
   g.fillRect(0, 0, 1000, 625)
   g.textBaseline = 'middle'
-  g.fillStyle = '#111113'
+  g.fillStyle = P.ink
   g.font = `600 78px ${FONT}`
   g.fillText(D.here, 70, 100)
   D.list.forEach((x, i) => {
     const y = 232 + i * 100
-    g.fillStyle = '#dedee2'
+    g.fillStyle = P.screenLine
     g.fillRect(70, y - 52, 860, 3)
-    g.fillStyle = '#55555c'
+    g.fillStyle = P.screenDim
     g.font = `500 58px ${FONT}`
     g.fillText(x, 70, y + 4)
   })
@@ -228,7 +232,7 @@ function safe({ env, D }) {
   scene.updateMatrixWorld(true)
   const out = (y) => pc.lid.localToWorld(new Vector3(1.6, y, 0.03))
   const ai = ['Gemini', 'Claude'].map((x, i) => {
-    const p = plate(scene, x, { size: 0.27, w: 1.45, h: 0.66, d: 0.28, r: 0.2, color: '#ffffff', mat: black() })
+    const p = plate(scene, x, { size: 0.27, w: 1.45, h: 0.66, d: 0.28, r: 0.2, color: P.aiInk, mat: gloss(P.ai) })
     p.position.set(2.1, i ? -0.61 : 0.17, 0.2)
     p.rotation.y = -0.16
     return p
@@ -236,7 +240,7 @@ function safe({ env, D }) {
   // Два провода от ноутбука к нейросетям, по ним едет то, что уходит
   const wires = ai.map((p, i) => {
     const c = new CatmullRomCurve3([out(1.5 - i * 0.85), out(1.55 - i * 0.85).add(new Vector3(0.3, 0.12, 0.1)), new Vector3(1.02, p.position.y + 0.14, 0.3), new Vector3(1.4, p.position.y, 0.32)])
-    solid(scene, new TubeGeometry(c, 48, 0.014, 10), new MeshStandardMaterial({ color: '#8b8b92', roughness: 0.5 }))
+    solid(scene, new TubeGeometry(c, 48, 0.014, 10), new MeshStandardMaterial({ color: P.wire, roughness: 0.5 }))
     return c
   })
   const beads = [0, 1, 2, 3].map(() => solid(scene, new SphereGeometry(0.075, 32, 24), glow(LIME, 0.4)))
@@ -259,7 +263,7 @@ function safe({ env, D }) {
 /* ───── 5. Знак Sufler: спереди это логотип, сбоку объёмный атом ───── */
 
 function sign({ env }) {
-  const scene = room(env, '#ffffff')
+  const scene = room(env, new Color(P.page))
   const all = new Group()
   scene.add(all)
   // Круг, наклонённый на этот угол, спереди виден как эллипс 26 × 10,5 из логотипа
@@ -267,7 +271,7 @@ function sign({ env }) {
   for (const side of [1, -1]) {
     const flat = new Group()
     flat.rotation.z = (side * Math.PI) / 4
-    const r = solid(flat, new TorusGeometry(1, 0.062, 40, 180), black())
+    const r = solid(flat, new TorusGeometry(1, 0.062, 40, 180), gloss(P.sign))
     r.rotation.x = lean * side
     all.add(flat)
   }
@@ -297,6 +301,15 @@ export function createViews(list, { D, img, still }) {
   const mouse = { x: 0, y: 0, gx: 0, gy: 0 }
   let ratio = Math.min(devicePixelRatio, 2), bw = 0, bh = 0
 
+  /** Собрать все картинки заново в цветах нынешней темы */
+  function paint(shot) {
+    readTheme()
+    for (const v of views) {
+      v.scene.traverse((o) => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); o.shadow?.dispose() })
+      Object.assign(v, KIND[v.kind]({ env, D, img: shot }))
+      draw(v, 0)
+    }
+  }
   const views = list.map((el) => {
     const v = { el, ctx: el.getContext('2d'), kind: el.dataset.view, see: false, t: 0, on: 0, turn: 0, push: 0, cam: new PerspectiveCamera(FOV, 1, 0.1, 40) }
     Object.assign(v, KIND[v.kind]({ env, D, img }))
@@ -360,7 +373,7 @@ export function createViews(list, { D, img, still }) {
       drag(v.el, (dx, dt) => { v.held = true; v.turn += dx * 0.011; v.push = clamp((dx * 0.011) / dt, -9, 9) }, () => { v.held = false })
     }
   }
-  return { views, get running() { return !!raf }, freeze() { cancelAnimationFrame(raf); raf = -1; for (const v of views) { v.t = v.peak; v.on = 1; draw(v, 0) } } }
+  return { views, paint, get running() { return !!raf }, freeze() { cancelAnimationFrame(raf); raf = -1; for (const v of views) { v.t = v.peak; v.on = 1; draw(v, 0) } } }
 }
 
 /** Перетаскивание вбок мышью или пальцем. Прокрутка страницы пальцем остаётся. */

@@ -7,7 +7,7 @@ const en = {
   langName: 'English',
   title: 'Sufler: free AI prompter for interviews and business calls',
   desc: 'Sufler listens to your Zoom, Google Meet or Teams call and shows a short, ready answer below your webcam, based on your own materials. Free for Windows and Mac.',
-  nav: { how: 'What it does', app: 'Good to know', get: 'Download free', privacy: 'Privacy', support: 'Support', lang: 'Language', skip: 'Skip to download' },
+  nav: { how: 'What it does', app: 'Good to know', get: 'Download free', privacy: 'Privacy', support: 'Support', lang: 'Language', theme: 'Switch between dark and light', skip: 'Skip to download' },
   hero: {
     h: 'The answer, right under your camera',
     p: 'Sufler listens to your video call and shows a short, ready answer right where you are looking.',
@@ -95,7 +95,7 @@ const uk = {
   langName: 'Українська',
   title: 'Sufler: безкоштовний AI-суфлер для співбесід і ділових дзвінків',
   desc: 'Sufler слухає ваш дзвінок у Zoom, Google Meet або Teams і показує коротку готову відповідь під вебкамерою, з опорою на ваші матеріали. Безкоштовно для Windows і Mac.',
-  nav: { how: 'Що він уміє', app: 'Варто знати', get: 'Завантажити безкоштовно', privacy: 'Приватність', support: 'Підтримка', lang: 'Мова', skip: 'До завантаження' },
+  nav: { how: 'Що він уміє', app: 'Варто знати', get: 'Завантажити безкоштовно', privacy: 'Приватність', support: 'Підтримка', lang: 'Мова', theme: 'Темна або світла тема', skip: 'До завантаження' },
   hero: {
     h: 'Відповідь просто під камерою',
     p: 'Sufler слухає ваш відеодзвінок і показує коротку готову відповідь саме там, куди ви дивитеся.',
@@ -182,7 +182,7 @@ const ru = {
   langName: 'Русский',
   title: 'Sufler: бесплатный AI-суфлёр для собеседований и деловых звонков',
   desc: 'Sufler слушает ваш звонок в Zoom, Google Meet или Teams и показывает короткий готовый ответ под веб-камерой, с опорой на ваши материалы. Бесплатно для Windows и Mac.',
-  nav: { how: 'Что он умеет', app: 'Стоит знать', get: 'Скачать бесплатно', privacy: 'Приватность', support: 'Поддержка', lang: 'Язык', skip: 'К скачиванию' },
+  nav: { how: 'Что он умеет', app: 'Стоит знать', get: 'Скачать бесплатно', privacy: 'Приватность', support: 'Поддержка', lang: 'Язык', theme: 'Тёмная или светлая тема', skip: 'К скачиванию' },
   hero: {
     h: 'Ответ прямо под камерой',
     p: 'Sufler слушает ваш видеозвонок и показывает короткий готовый ответ именно там, куда вы смотрите.',

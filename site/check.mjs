@@ -118,6 +118,30 @@ const tests = {
     ok('windows: «Download» в шапке ведёт к файлам', await p.evaluate(() => Math.abs(document.querySelector('#download').getBoundingClientRect().top) < 120))
     await p.done()
   },
+  async theme() {
+    // Тёмная у всех, даже если в системе включена светлая
+    const p = await open('тема', '#shot', { colorScheme: 'light' })
+    const see = () => p.evaluate(() => {
+      const lum = (c) => c.match(/[\d.]+/g).slice(0, 3).reduce((a, x) => a + +x, 0) / 765
+      const cv = (q) => { const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d'); g.drawImage(document.querySelector(q), 0, 0, 8, 8); return g.getImageData(0, 0, 1, 1).data[0] / 255 }
+      window.__stage.freeze(0, 3)
+      const box = [...document.querySelectorAll('.window')].filter((e) => e.offsetParent).map((e) => /-dark/.test(e.href))
+      return { page: lum(getComputedStyle(document.body).backgroundColor), stage: cv('.stage canvas'), view: cv('[data-view=safe]'), box: box.join() }
+    })
+    await p.waitForFunction(() => window.__views, null, { timeout: 15000 })
+    const dark = await see()
+    ok('тема: по умолчанию тёмная, вместе с 3D', dark.page < 0.1 && dark.stage < 0.25 && dark.view < 0.25 && dark.box === 'true', JSON.stringify(dark))
+    await p.click('.theme')
+    await p.waitForTimeout(1500)
+    const light = await see()
+    ok('тема: кнопка включает светлую, вместе с 3D', light.page > 0.95 && light.stage > 0.8 && light.view > 0.8 && light.box === 'false', JSON.stringify(light))
+    await p.goto(U + 'uk/')
+    ok('тема: светлая помнится на другой странице', await p.evaluate(() => document.documentElement.dataset.theme) === 'light')
+    await p.click('.theme')
+    await p.goto(U + 'privacy')
+    ok('тема: тёмная возвращается, политика тоже тёмная', await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(12, 12, 14)' && await p.locator('.theme').isVisible())
+    await p.done()
+  },
   async mac() {
     const p = await open('mac', '', { os: 'mac' })
     ok('mac: кнопка ведёт к выбору процессора', await p.getAttribute('[data-get]', 'href') === '#download' && (await text(p, '[data-get]')).includes('Mac'))
@@ -154,7 +178,7 @@ const tests = {
   async plain() {
     const p = await open('без WebGL', '', { init: () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a) } } })
     await p.waitForTimeout(7000)
-    ok('без WebGL: видны плоские картинки', await p.locator('.gl').count() === 0 && await p.locator('.window img').evaluate((e) => getComputedStyle(e.parentElement).opacity) === '1')
+    ok('без WebGL: видны плоские картинки', await p.locator('.gl').count() === 0 && await p.locator('.window:visible img').evaluate((e) => getComputedStyle(e.parentElement).opacity) === '1')
     ok('без WebGL: вместо сцены снимок', await p.evaluate(() => getComputedStyle(document.querySelector('.stage img')).opacity) === '1')
     await p.done()
     const q = await open('без анимации', '', { reducedMotion: 'reduce' })

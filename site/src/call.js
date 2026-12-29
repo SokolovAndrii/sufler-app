@@ -1,12 +1,10 @@
 // Рисует окно видеозвонка на canvas: экран 3D-ноутбука. Всё в серых тонах, жёлтая
 // только рамка суфлёра. Человек нарисован фигурами, чужих логотипов и фотографий нет.
 
+import { P } from './theme.js'
+
 const FONT = '"Onest Variable", "Segoe UI", system-ui, sans-serif'
 const LIME = '#f2d24b'
-const LOOKS = {
-  client: { skin: '#e9e9ec', shade: '#b4b4ba', hair: '#2b2b2f', coat: '#4a4a50', coat2: '#3a3a40', shirt: '#f7f7f8', wall: ['#a3a3aa', '#85858d'] },
-  you: { skin: '#dededf', shade: '#a9a9af', hair: '#4a4a4f', coat: '#f0f0f2', coat2: '#d8d8dc', shirt: '#8a8a91', wall: ['#7d7d85', '#67676f'] }
-}
 
 const p = (d) => new Path2D(d)
 const FACE = p('M-26-18C-26-46 26-46 26-18C27 4 17 29 0 29C-17 29-27 4-26-18Z')
@@ -17,7 +15,7 @@ const SHIRT = p('M-16 49C-8 62 8 62 16 49L7 90L0 104L-7 90Z')
 const HAIR = p('M-29-14C-34-48-16-62 4-61C27-60 35-42 29-13C25-27 20-34 8-37C-6-33-22-32-29-14Z')
 
 function person(g, look, x, y, s, o) {
-  const L = LOOKS[look]
+  const L = P.call[look]
   const t = o.t
   g.save()
   g.translate(x, y)
@@ -90,13 +88,13 @@ const SALES = [120, 150, 190, 285]
 
 export function drawCall(g, W, H, o) {
   const k = W / 1280
-  const T = o.text
+  const T = o.text, C = P.call
   const bar = 74 * k, vh = H - bar
   const font = (px, w = 500) => { g.font = `${w} ${px * k}px ${FONT}` }
   const box = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r) }
   const mix = (a, b) => a + (b - a) * o.slide
   g.save()
-  g.fillStyle = '#ededf0'
+  g.fillStyle = C.frame
   g.fillRect(0, 0, W, H)
   g.textBaseline = 'middle'
 
@@ -105,7 +103,7 @@ export function drawCall(g, W, H, o) {
     box(x, y, w, h, r)
     g.clip()
     const wall = g.createLinearGradient(x, y, x + w * 0.5, y + h)
-    LOOKS[look].wall.forEach((c, i) => wall.addColorStop(i, c))
+    P.call[look].wall.forEach((c, i) => wall.addColorStop(i, c))
     g.fillStyle = wall
     g.fillRect(x, y, w, h)
     person(g, look, x + w / 2, y + h * 0.62, s, { t: o.t + (look === 'you' ? 1.7 : 0), talk })
@@ -125,21 +123,21 @@ export function drawCall(g, W, H, o) {
   if (o.slide > 0) {
     g.save()
     g.globalAlpha = o.slide
-    g.fillStyle = '#fff'
+    g.fillStyle = C.slide
     box(sx, sy, sw, sh, 14 * k); g.fill()
-    g.fillStyle = '#111113'
+    g.fillStyle = C.ink
     font(40, 600)
     g.fillText(o.story.slide, sx + 36 * k, sy + 62 * k)
     const base = sy + sh - 118 * k, bw = 128 * k, gap = (sw - 72 * k - bw * 4) / 3
     g.textAlign = 'center'
     SALES.forEach((v, i) => {
       const x = sx + 36 * k + i * (bw + gap), h = v * 1.13 * k
-      g.fillStyle = i === 3 ? '#55555c' : '#d0d0d5'
+      g.fillStyle = i === 3 ? C.hot : C.col
       box(x, base - h, bw, h, [10 * k, 10 * k, 0, 0]); g.fill()
-      g.fillStyle = '#111113'
+      g.fillStyle = C.ink
       font(30, 600)
       g.fillText(v, x + bw / 2, base - h - 26 * k)
-      g.fillStyle = '#6b6b70'
+      g.fillStyle = C.dim
       font(24)
       g.fillText(`${o.story.q}${o.story.q.length > 1 ? ' ' : ''}${i + 1}`, x + bw / 2, base + 30 * k)
       if (i === 3) q4 = [x - 16 * k, base - h - 52 * k, bw + 32 * k, h + 106 * k]
@@ -178,7 +176,7 @@ export function drawCall(g, W, H, o) {
   }
 
   // Панель кнопок
-  g.fillStyle = '#fff'
+  g.fillStyle = C.bar
   g.fillRect(0, vh, W, bar)
   g.lineJoin = g.lineCap = 'round'
   const step = 92 * k, x0 = W / 2 - step * 2
@@ -188,17 +186,17 @@ export function drawCall(g, W, H, o) {
     g.save()
     g.translate(x - 12 * k, vh + 12 * k)
     g.scale(1.2 * k, 1.2 * k)
-    g.strokeStyle = '#3a3a40'
+    g.strokeStyle = C.tool
     g.lineWidth = 1.5
     g.stroke(ICONS[i])
     g.restore()
-    g.fillStyle = '#6b6b70'
+    g.fillStyle = C.label
     font(13)
     g.fillText(label, x, H - 18 * k)
   })
-  g.fillStyle = '#3a3a40'
+  g.fillStyle = C.leave
   box(W - 112 * k, vh + 19 * k, 90 * k, 36 * k, 10 * k); g.fill()
-  g.fillStyle = '#fff'
+  g.fillStyle = C.leaveInk
   font(15, 600)
   g.fillText(T.leave, W - 67 * k, vh + 38 * k)
 
@@ -211,10 +209,11 @@ export function drawCall(g, W, H, o) {
       const bx = left ? x - w - 20 * k : x + 20 * k
       const room = left ? bx > 4 * k : bx + w < W
       if (!room) return
-      g.fillStyle = left ? '#111113' : '#fff'
+      const [back, ink] = left ? C.mine : C.theirs
+      g.fillStyle = back
       box(bx, vh - 78 * k, w, 58 * k, 29 * k); g.fill()
-      if (!left) { g.strokeStyle = '#111113'; g.lineWidth = 2.5 * k; g.stroke() }
-      g.fillStyle = left ? '#fff' : '#111113'
+      if (!left) { g.strokeStyle = ink; g.lineWidth = 2.5 * k; g.stroke() }
+      g.fillStyle = ink
       g.fillText(s, bx + w / 2, vh - 47 * k)
     }
     lab(o.story.mine, true)

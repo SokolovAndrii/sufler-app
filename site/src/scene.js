@@ -1,5 +1,6 @@
-// 3D-сцена: белая студия, ноутбук со звонком и капсула под камерой. Пять коротких
+// 3D-сцена: студия, ноутбук со звонком и капсула под камерой. Пять коротких
 // сцен показывают функции программы. Всё серое, жёлтое только то, что делает Sufler.
+// Цвета берутся из палитры (theme.js), paint() меняет их на ходу.
 // Модели собраны кодом. Рисуется, только пока видна.
 import {
   CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, Group,
@@ -10,9 +11,9 @@ import {
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { drawCall, wrap } from './call.js'
 import { DUR, PEAK, moment } from './script.js'
+import { P, backdrop, readTheme } from './theme.js'
 
 export const LIME = '#f2d24b'
-export const GROUND = '#f1f1f3'
 export const FONT = '"Onest Variable", "Segoe UI", system-ui, sans-serif'
 const { damp, lerp, clamp, smoothstep } = MathUtils
 
@@ -93,7 +94,7 @@ function keyboard() {
 
 export function laptop(callTex) {
   const root = new Group()
-  const metal = new MeshPhysicalMaterial({ color: '#dcdde0', metalness: 0.35, roughness: 0.42 })
+  const metal = new MeshPhysicalMaterial({ color: P.metal, metalness: 0.35, roughness: 0.42 })
   const dark = new MeshStandardMaterial({ color: '#0b090e', metalness: 0.3, roughness: 0.55 })
   const add = (geo, mat, parent = root) => {
     const m = new Mesh(geo, mat)
@@ -107,11 +108,12 @@ export function laptop(callTex) {
   for (const x of [-1.35, 1.35]) for (const z of [-0.85, 0.85]) add(new CylinderGeometry(0.05, 0.05, 0.03, 16), dark).position.set(x, 0.015, z)
   const top = 0.03 + BT
   // Ниша клавиатуры, клавиши и подписи одной текстурой сверху
-  const well = add(slab(2.8, 1.12, 0.01, 0.05, 0.003), new MeshStandardMaterial({ color: '#c3c4c9', roughness: 0.7 }))
+  const wellMat = new MeshStandardMaterial({ color: P.well, roughness: 0.7 })
+  const well = add(slab(2.8, 1.12, 0.01, 0.05, 0.003), wellMat)
   well.rotation.x = -Math.PI / 2
   well.position.set(0, top - 0.006, -0.34)
   const keys = keyboard()
-  const caps = new InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, 0.12), new MeshStandardMaterial({ color: '#fbfbfc', roughness: 0.6 }), keys.length)
+  const caps = new InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, 0.12), new MeshStandardMaterial({ color: P.keys, roughness: 0.6 }), keys.length)
   const o = new Object3D()
   const z0 = -0.81
   keys.forEach((k, i) => {
@@ -123,7 +125,7 @@ export function laptop(callTex) {
   caps.receiveShadow = true
   root.add(caps)
   const leg = canvas(1600, 660)
-  leg.g.fillStyle = '#8b8b92'
+  leg.g.fillStyle = '#fff'
   leg.g.textAlign = 'center'
   leg.g.textBaseline = 'middle'
   const kx = 1600 / 2.8, kz = 660 / 1.155
@@ -131,11 +133,11 @@ export function laptop(callTex) {
     leg.g.font = `500 ${k.label.length > 1 ? 22 : 34}px ${FONT}`
     leg.g.fillText(k.label, (k.x + 1.4) * kx, (k.z + 0.075) * kz)
   }
-  const legend = new Mesh(new PlaneGeometry(2.8, 1.155), new MeshBasicMaterial({ map: leg.t, transparent: true, opacity: 0.75, depthWrite: false }))
+  const legend = new Mesh(new PlaneGeometry(2.8, 1.155), new MeshBasicMaterial({ map: leg.t, color: P.legend, transparent: true, opacity: 0.75, depthWrite: false }))
   legend.rotation.x = -Math.PI / 2
   legend.position.set(0, top + 0.0265, z0 - 0.075 + 1.155 / 2)
   root.add(legend)
-  const pad = add(slab(1.15, 0.62, 0.006, 0.05, 0.002), new MeshPhysicalMaterial({ color: '#cfd0d4', metalness: 0.3, roughness: 0.35 }))
+  const pad = add(slab(1.15, 0.62, 0.006, 0.05, 0.002), new MeshPhysicalMaterial({ color: P.pad, metalness: 0.3, roughness: 0.35 }))
   pad.rotation.x = -Math.PI / 2
   pad.position.set(0, top - 0.003, 0.7)
 
@@ -163,15 +165,18 @@ export function laptop(callTex) {
   const mark = canvas(256, 256)
   const g = mark.g
   g.translate(128, 128)
-  g.strokeStyle = g.fillStyle = '#9a9aa1'
+  g.strokeStyle = g.fillStyle = '#fff'
   g.lineWidth = 9
   for (const a of [1, -1]) { g.save(); g.rotate((a * Math.PI) / 4); g.beginPath(); g.ellipse(0, 0, 92, 38, 0, 0, 7); g.stroke(); g.restore() }
   g.beginPath(); g.roundRect(-21, -12, 42, 24, 12); g.fill()
-  const logo = new Mesh(new PlaneGeometry(0.6, 0.6), new MeshBasicMaterial({ map: mark.t, transparent: true }))
+  const logo = new Mesh(new PlaneGeometry(0.6, 0.6), new MeshBasicMaterial({ map: mark.t, color: P.logo, transparent: true }))
   logo.rotation.y = Math.PI
   logo.position.set(0, LH / 2, -0.052)
   lid.add(logo)
-  return { root, lid, camY }
+  const paint = () => {
+    for (const [mat, c] of [[metal, P.metal], [wellMat, P.well], [caps.material, P.keys], [legend.material, P.legend], [pad.material, P.pad], [logo.material, P.logo]]) mat.color.set(c)
+  }
+  return { root, lid, camY, paint }
 }
 
 /* ───── капсула ───── */
@@ -376,13 +381,11 @@ export function createStage(el, { story, cap, call, still, onTick }) {
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFShadowMap
   const scene = new Scene()
-  scene.background = new Color(GROUND)
   scene.environment = studio(renderer)
-  scene.environmentIntensity = 0.75
   const FOV = 30
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 60)
 
-  const sun = new DirectionalLight('#ffffff', 1.5)
+  const sun = new DirectionalLight('#ffffff')
   sun.position.set(-3.5, 7, 4.5)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -3, near: 1, far: 16 })
@@ -391,7 +394,7 @@ export function createStage(el, { story, cap, call, still, onTick }) {
   sun.shadow.bias = -0.0004
   sun.shadow.normalBias = 0.02
   scene.add(sun)
-  const floor = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: 0.1 }))
+  const floor = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial())
   floor.rotation.x = -Math.PI / 2
   floor.receiveShadow = true
   scene.add(floor)
@@ -406,7 +409,7 @@ export function createStage(el, { story, cap, call, still, onTick }) {
   // Граница «ваш экран / что видят они»: капсула срезается по ней, как в настоящем показе
   const knife = new Plane(new Vector3(-1, 0, 0), 0)
   for (const m of capsule.mats) m.clippingPlanes = [knife]
-  const edge = new Mesh(new PlaneGeometry(0.012, SH), new MeshBasicMaterial({ color: '#111113', toneMapped: false }))
+  const edge = new Mesh(new PlaneGeometry(0.012, SH), new MeshBasicMaterial({ toneMapped: false }))
   edge.position.set(0, LH / 2 - 0.025, 0.13)
   pc.lid.add(edge)
 
@@ -584,14 +587,27 @@ export function createStage(el, { story, cap, call, still, onTick }) {
     if (want && !raf) { prev = performance.now(); frames = 0; slow = 0.016; raf = requestAnimationFrame(loop) }
     if (!want && raf) { cancelAnimationFrame(raf); raf = 0 }
   }
+  paint()
   resize()
   new ResizeObserver(resize).observe(el)
   document.addEventListener('visibilitychange', run)
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run() }).observe(el)
   if (!still && matchMedia('(hover: hover)').matches)
     addEventListener('pointermove', (e) => { mouse.gx = e.clientX / innerWidth - 0.5; mouse.gy = e.clientY / innerHeight - 0.5 }, { passive: true })
+  /** Цвета темы: при запуске и по кнопке в шапке */
+  function paint() {
+    readTheme()
+    scene.background = backdrop()
+    scene.environmentIntensity = P.env
+    sun.intensity = P.sun
+    floor.material.opacity = P.shadow
+    edge.material.color.set(P.edge)
+    pc.paint()
+    lastCall = ''
+  }
   const api = {
     now,
+    paint() { paint(); frame(0) },
     get capsule() { return capsule.size },
     get lid() { return pc.lid.rotation.x },
     get yaw() { return hand.yaw },

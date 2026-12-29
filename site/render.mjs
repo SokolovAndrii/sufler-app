@@ -24,8 +24,11 @@ const I = {
   down: icon('M12 4v11m-5-5 5 5 5-5M5 20h14'),
   win: '<svg viewBox="0 0 24 24" class="fill" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>',
   mac: icon('M5 5h14v10H5zM3 19h18M9 15v4M15 15v4'),
+  sun: '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></svg>',
+  moon: '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/></svg>',
   pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M9 6v12M15 6v12"/><path class="p2" d="M8 5.5v13l10-6.5z"/></svg>'
 }
+const themeBtn = (t) => `<button class="theme" type="button" aria-label="${t.nav.theme}" title="${t.nav.theme}">${I.sun}${I.moon}</button>`
 const logo = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.2"><ellipse cx="32" cy="32" rx="26" ry="10.5" transform="rotate(45 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10.5" transform="rotate(-45 32 32)"/></g><rect x="26" y="28.5" width="12" height="7" rx="3.5" fill="currentColor"/></svg>'
 
 function head(lang, { title, desc, path, root, alt = true }) {
@@ -43,13 +46,16 @@ ${alt ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}/${
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/img/og.jpg">
+<meta property="og:image" content="${SITE}/img/og-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0c0c0e">
+<script>(e=>{e.classList.add('js');try{if(localStorage.theme==='light'){e.dataset.theme='light';document.querySelector('[name=theme-color]').content='#ffffff'}}catch{}})(document.documentElement)</script>
 <link rel="icon" href="${root}icon.svg">
 ${entry.css.map((f) => `<link rel="stylesheet" href="${root}${f}">`).join('\n')}`
 }
 
+// Картинки есть в двух видах, показывается одна. Скрытая ленивая не скачивается
+const THEMES = [['for-dark', '-dark', ''], ['for-light', '', ' loading="lazy"']]
 const langNav = (cur, root, t) => `<nav class="langs" aria-label="${t.nav.lang}">${LANGS.map((l) => `<a href="${root}${l === 'en' ? './' : l + '/'}" hreflang="${l}" lang="${l}" data-lang="${l}"${l === cur ? ' aria-current="true"' : ''} title="${TEXT[l].langName}">${l === 'uk' ? 'UA' : l.toUpperCase()}</a>`).join('')}</nav>`
 
 function page(lang) {
@@ -73,7 +79,6 @@ function page(lang) {
   const m = t.more
 
   return `${head(lang, { title: t.title, desc: t.desc, path: lang === 'en' ? '' : lang + '/', root })}
-<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Sufler', applicationCategory: 'BusinessApplication', operatingSystem: 'Windows 10, Windows 11, macOS 13', softwareVersion: files.win.version, description: t.desc, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } }).replaceAll('<', '\\u003c')}</script>
 </head>
 <body id="top">
@@ -82,6 +87,7 @@ function page(lang) {
   <a class="brand" href="#top">${logo}<span>Sufler</span></a>
   <nav class="links"><a href="#how">${t.nav.how}</a><a href="#app">${t.nav.app}</a><a href="${root}privacy">${t.nav.privacy}</a></nav>
   ${langNav(lang, root, t)}
+  ${themeBtn(t)}
   <a class="btn small" href="#download">${t.nav.get}</a>
 </header>
 <main>
@@ -95,7 +101,7 @@ function page(lang) {
     </div>
   </div>
   <div class="film" id="how">
-    <div class="stage"><div role="img" aria-label="${f(t.story.label)}"><picture><source media="(max-width: 800px)" srcset="${root}img/stage-tall.webp"><img src="${root}img/stage.webp" alt=""></picture><canvas></canvas></div><button class="pause" type="button" aria-label="${t.story.pause}">${I.pause}</button></div>
+    <div class="stage"><div role="img" aria-label="${f(t.story.label)}">${THEMES.map(([cls, x, lazy]) => `<picture class="${cls}"><source media="(max-width: 800px)" srcset="${root}img/stage-tall${x}.webp"><img src="${root}img/stage${x}.webp" alt=""${lazy}></picture>`).join('')}<canvas></canvas></div><button class="pause" type="button" aria-label="${t.story.pause}">${I.pause}</button></div>
     <ol class="steps">
       ${t.steps.map((s, i) => `<li${i ? '' : ' class="on"'}><button type="button" aria-label="${f(s.h)}"${i ? '' : ' aria-current="true"'}><i></i><span>${f(s.h)}</span></button><p><b>${f(s.h)}.</b> ${f(s.p)}</p></li>`).join('\n      ')}
     </ol>
@@ -105,7 +111,7 @@ function page(lang) {
 <section class="more band" id="app">
   <h2>${f(m.h)}</h2>
   <div class="cards">
-    ${card('chat', 'wide', `<a class="window" href="${root}img/window-${lang}.webp" title="${m.zoom}"><img src="${root}img/window-${lang}.webp" width="1680" height="1005" loading="lazy" alt="${esc(m.alt)}"></a>`, m.chat)}
+    ${card('chat', 'wide', THEMES.map(([cls, x]) => `<a class="window ${cls}" href="${root}img/window-${lang}${x}.webp" title="${m.zoom}"><img src="${root}img/window-${lang}${x}.webp" width="1680" height="1005" loading="lazy" alt="${esc(m.alt)}"></a>`).join(''), m.chat)}
     ${card('hands', '', `<div class="talk" aria-hidden="true">${m.talk.map((x, i) => `<p${i % 2 ? ' class="ask"' : ''}><span>${esc(x)}</span></p>`).join('')}</div>`, m.hands)}
     ${card('tongue', '', `<div class="hi" aria-hidden="true">${hi.map(([l, w], i) => `<span lang="${l}" style="--i:${i}">${w}</span>`).join('')}</div>`, m.tongue)}
     ${card('safe', 'wide', `<div class="own" aria-hidden="true"><div><b>${m.here}</b><ul>${m.list.map((x) => `<li>${x}</li>`).join('')}</ul></div><u><i></i><em>${m.text}</em></u><div class="ai"><b>Gemini</b><b>Claude</b></div></div>`, m.safe, ` <a href="${root}privacy">${m.link}</a>`)}
@@ -158,7 +164,7 @@ function privacy() {
   return `${head('en', { title: 'Sufler — Privacy policy', desc: 'What data Sufler handles and where it goes.', path: 'privacy', root: './', alt: false })}
 </head>
 <body>
-<header class="top solid"><a class="brand" href="./">${logo}<span>Sufler</span></a><nav class="links"><a href="./">Home</a><a href="${REPO}/issues">${t.nav.support}</a></nav><a class="btn small" href="./#download">${t.nav.get}</a></header>
+<header class="top solid"><a class="brand" href="./">${logo}<span>Sufler</span></a><nav class="links"><a href="./">Home</a><a href="${REPO}/issues">${t.nav.support}</a></nav>${themeBtn(t)}<a class="btn small" href="./#download">${t.nav.get}</a></header>
 <main class="legal">
 ${body}</main>
 <footer class="foot band"><small>© ${new Date().getUTCFullYear()} Andrii Sokolov · <a href="./">Sufler</a></small></footer>

@@ -15,6 +15,30 @@ if (document.documentElement.lang === 'en' && D && !saved && !document.referrer.
   if (want === 'uk' || want === 'ru') location.replace(new URL(want + '/' + location.hash, location.href))
 }
 
+/* ───── тема: тёмная, пока человек не выбрал светлую ───── */
+
+const root = document.documentElement
+const film3d = { stage: null, views: null }
+const shot = async () => {
+  const img = $(root.dataset.theme === 'light' ? '.window.for-light img' : '.window.for-dark img')
+  img.loading = 'eager'
+  await img.decode()
+  return img
+}
+$('.theme')?.addEventListener('click', () => {
+  const light = root.dataset.theme !== 'light'
+  try { localStorage.theme = light ? 'light' : 'dark' } catch {}
+  const swap = async () => {
+    if (light) root.dataset.theme = 'light'
+    else delete root.dataset.theme
+    $('[name=theme-color]').content = light ? '#ffffff' : '#0c0c0e'
+    film3d.stage?.paint()
+    if (film3d.views) film3d.views.paint(await shot())
+  }
+  if (still || !document.startViewTransition) void swap()
+  else document.startViewTransition(swap)
+})
+
 /* ───── какой это компьютер ───── */
 
 function markOs() {
@@ -78,7 +102,7 @@ async function film() {
   steps.forEach((li, i) => $('button', li).addEventListener('click', () => { mark(i, still ? 1 : 0); s?.show(i) }))
   const [{ createStage }, { createViews, drag }] = await Promise.all([import('./scene.js'), import('./views.js'), document.fonts.load('500 20px "Onest Variable"', 'Aя'), document.fonts.load('600 20px "Onest Variable"', 'Aя')])
   try {
-    s = createStage(cv, { ...D, still, onTick: still ? null : mark })
+    s = film3d.stage = createStage(cv, { ...D, still, onTick: still ? null : mark })
   } catch (e) {
     // Нет WebGL: остаётся снимок сцены, весь текст и кнопки на месте.
     console.warn('3D недоступно', e)
@@ -90,13 +114,11 @@ async function film() {
   if (still) mark(2, 1)
   else drag(cv, (dx, dt, dy) => s.turn(dx, dy), s.letGo)
   // Объёмные картинки ниже готовим, когда главная сцена уже пошла
-  const img = $('.window img')
-  img.loading = 'eager'
   setTimeout(async () => {
     try {
-      await img.decode()
+      const img = await shot()
       const list = $$('[data-view]')
-      const v = createViews(list, { D: D.more, img, still })
+      const v = film3d.views = createViews(list, { D: D.more, img, still })
       for (const el of list) el.parentElement.classList.add('gl')
       if (location.hash === '#shot') window.__views = v
     } catch (e) { console.warn('Объёмные картинки недоступны', e) }
